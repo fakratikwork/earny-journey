@@ -250,9 +250,9 @@ const $=id=>document.getElementById(id);
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let L='th';try{L=localStorage.getItem('earny-lang')||'th'}catch(e){}
-const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ไม่มีภารกิจในหมวดนี้',cnt:' ภารกิจ',allm:'ภารกิจทั้งหมด',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',
+const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',
  MTH:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MFULL:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],DOW:['อา','จ','อ','พ','พฤ','ศ','ส'],DOWF:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์']},
-en:{h1:'Mission Schedule',foot:'A fan-made website (not affiliated with the agency) for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No missions in this category',cnt:' missions',allm:'All missions',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',
+en:{h1:'Mission Schedule',foot:'A fan-made website (not affiliated with the agency) for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',
  MTH:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MFULL:['January','February','March','April','May','June','July','August','September','October','November','December'],DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}};
 const T=k=>S[L][k];const yr=y=>L==='en'?y:y+543;
 const tr=(o,k)=>L==='en'&&o[k+'_en']?o[k+'_en']:o[k];const cn=c=>L==='en'?c.en:c.n;
@@ -290,12 +290,13 @@ const shown=()=>sorted().filter(e=>!filter.size||filter.has(e.cat));
 const gcal=e=>{const z=s=>s.replace(/[-:]/g,'');let d;if(e.start){d=z(e.date)+'T'+z(e.start)+'00/'+z(e.date)+'T'+z(e.end||e.start)+'00'}else{const n=pd(e.endDate||e.date);n.setDate(n.getDate()+1);d=z(e.date)+'/'+z(ymd(n))}
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&text='+encodeURIComponent(tr(e,'title'))+'&dates='+d+'&location='+encodeURIComponent(e.place||'')+'&details='+encodeURIComponent([e.watch&&T('watchc')+e.watch,tr(e,'desc'),e.tag,e.note].filter(Boolean).join('\n'))};
 
+const soon=e=>{const ms=startOf(e)-new Date();const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.ceil(ms/6e4)),2];return T('inx')+n+T('u')[i]+(L==='en'&&n>1?'s':'')};
 function card(e){
- const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now||ymd(now)===e.date,multi=e.endDate&&e.endDate!==e.date;
+ const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
  const w=(e.watch||'').split(',').map(s=>s.trim()).filter(Boolean);
  return `<article data-id="${esc(e.id)}" class="ev ${endOf(e)<now?'past':''} ${today?'today':''}">
  <div class="dbox" style="background:${c.c}"><b>${d.getDate()}</b><span>${MTH[d.getMonth()]}</span><span style="display:block;font-weight:500">${DOWF[d.getDay()]}</span></div>
- <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${today?'<span class="tag">'+(multi?T('ongoing'):T('today'))+'</span>':''}</div>
+ <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
  <h3>${esc(tr(e,'title'))}</h3>
  <div class="meta"><span>🕒 <b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${w.length?`<div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
@@ -318,7 +319,7 @@ function detail(e){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',').ma
 $('det').addEventListener('click',ev=>{if(ev.target.id==='det')ev.target.close()});
 
 function timeline(){
- const list=shown();if(!list.length)return `<p class="empty">${T('empty')}</p>`;
+ const now=new Date(),list=shown().filter(e=>endOf(e)>=now);if(!list.length)return `<p class="empty">${T('empty')}</p>`;
  let out='',last='';for(const e of list){const d=pd(e.date),k=d.getFullYear()+'-'+d.getMonth();if(k!==last){const cnt=list.filter(x=>{const y=pd(x.date);return y.getFullYear()+'-'+y.getMonth()===k}).length;out+=`<div class="mhead"><h2>${MFULL[d.getMonth()]} ${yr(d.getFullYear())}</h2><span>${cnt}${L==='en'&&cnt===1?' mission':T('cnt')}</span></div>`;last=k}out+=card(e)}
  return out}
 
@@ -357,6 +358,7 @@ frm.addEventListener('submit',ev=>{ev.preventDefault();const f=Object.fromEntrie
 
 document.querySelector('.lang').onclick=ev=>{const b=ev.target.closest('[data-lang]');if(b&&b.dataset.lang!==L){setLang(b.dataset.lang);render()}};
 setLang(L);render();
+setInterval(()=>{if(!document.querySelector('dialog[open]'))render()},60000);
 }
 </script>
 </body></html>
