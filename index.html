@@ -187,7 +187,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .pi{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(191,231,234,.12);color:var(--aqua)}
 .rt{flex:1;min-width:0}.rt b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag{flex:none;color:var(--mute);font-size:13px}
-.oa{color:var(--star);font-weight:700}
+.oa{color:var(--star);font-weight:inherit}
 #postsec{scroll-margin-top:84px}.dlbl{font-size:13px;font-weight:700;color:var(--aqua);padding:12px 12px 4px}.feed .dlbl:first-child{padding-top:8px}
 .morebtn{display:block;width:100%;border:0;background:none;color:var(--aqua);min-height:44px;font-size:14px;font-weight:500;border-radius:14px}
 @media(max-width:600px){
@@ -335,7 +335,7 @@ const ago=e=>{const ms=new Date()-startOf(e);if(ms<6e4)return T('ago')[2];const[
 const isPost=e=>e.cat==='post'&&e.url;
 const MI={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',phone:'<rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 18h2"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',tt:'<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.6 2.6 2.4 4.3 5 4.5"/>'};
 const mi=(k,sz=15)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
-const via=e=>e.platform?`<span>${mi('phone')}<b>${esc(e.platform)}</b>${e.account?(isOff(e)?` <b class="oa">${esc(e.account)} ★</b>`:` <b>${esc(e.account)}</b>`):''}</span>${e.via?`<span>${T('via')}${esc(e.via)}</span>`:''}${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
+const via=e=>e.platform?`<span>${mi('phone')}<b>${esc(e.platform)}</b>${e.account?` <b>${accH(e)}</b>`:''}</span>${e.via?`<span>${T('via')}${esc(e.via)}</span>`:''}${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
 function card(e){
  const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
  const w=(e.watch||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -368,14 +368,15 @@ function detail(e,back){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',
  const d=$('det');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;$('detX').onclick=()=>d.close();if(back)$('detBack').onclick=()=>daySheet(back)}
 $('det').addEventListener('click',ev=>{if(ev.target.id==='det')ev.target.close()});
 
-const OFFICIAL=['@earn.muien'];const isOff=e=>OFFICIAL.includes((e.account||'').toLowerCase());
+const OFFICIAL=['@earn.muien'];const isOff=e=>OFFICIAL.includes((e.account||'').toLowerCase());const FAMILY=['@itsme_muien'];const isFam=e=>FAMILY.includes((e.account||'').toLowerCase());
+const accH=e=>isOff(e)?`<span class="oa">${esc(e.account)} ★</span>`:isFam(e)?`<span class="oa">${esc(e.account)}</span>`:esc(e.account);
 const agoS=e=>{const st=startOf(e),now=new Date(),ms=Math.max(0,now-st);
  if(!e.start){const dd=Math.round((pd(ymd(now))-pd(ymd(st)))/864e5);if(dd<=0)return T('today');if(dd===1)return T('yday');return st.getDate()+' '+MTH[st.getMonth()]}
  if(ms<864e5){const[n,i]=ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.floor(ms/6e4)),2];return n+T('us')[i]}
  const y=new Date(now);y.setDate(y.getDate()-1);if(ymd(y)===ymd(st))return T('yday');
  return st.getDate()+' '+MTH[st.getMonth()]+(st.getFullYear()!==now.getFullYear()?' '+yr(st.getFullYear()):'')};
 const pico=e=>/^instagram/i.test(e.platform||'')?mi('ig',18):/^tiktok/i.test(e.platform||'')?mi('tt',18):ico('post',18);
-const rowH=(e,right)=>`<a class="row" href="${esc(e.url||'#')}" target="_blank" rel="noopener"><span class="pi">${pico(e)}</span><span class="rt"><b>${esc(tr(e,'title'))}</b><small>${esc(e.platform||'')}${e.account?' · '+(isOff(e)?`<span class="oa">${esc(e.account)} ★</span>`:esc(e.account)):''}${e.via?' · '+T('via')+esc(e.via):''}</small></span><span class="ag">${right?esc(right)+' ':''}↗</span></a>`;
+const rowH=(e,right)=>`<a class="row" href="${esc(e.url||'#')}" target="_blank" rel="noopener"><span class="pi">${pico(e)}</span><span class="rt"><b>${esc(tr(e,'title'))}</b><small>${esc(e.platform||'')}${e.account?' · '+accH(e):''}${e.via?' · '+T('via')+esc(e.via):''}</small></span><span class="ag">${right?esc(right)+' ':''}↗</span></a>`;
 const allPosts=()=>{const now=new Date();return data.filter(e=>e.cat==='post'&&startOf(e)<=now).sort((a,b)=>startOf(b)-startOf(a))};
 function feed(){const now=new Date();const wk=new Date(now-7*864e5);const all=allPosts(),ps=all.filter(e=>startOf(e)>=wk);
  const btn=all.length?`<button class="morebtn" id="feedAll">${T('allposts')} ›</button>`:'';
