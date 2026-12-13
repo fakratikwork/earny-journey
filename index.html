@@ -188,6 +188,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .rt{flex:1;min-width:0}.rt b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag{flex:none;color:var(--mute);font-size:13px}
 .oa{color:var(--star);font-weight:700}
+#postsec{scroll-margin-top:84px}.dlbl{font-size:13px;font-weight:700;color:var(--aqua);padding:12px 12px 4px}.feed .dlbl:first-child{padding-top:8px}
 .morebtn{display:block;width:100%;border:0;background:none;color:var(--aqua);min-height:44px;font-size:14px;font-weight:500;border-radius:14px}
 @media(max-width:600px){
  .wrap{padding:0 14px}
@@ -275,9 +276,9 @@ const $=id=>document.getElementById(id);
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let L='th';try{L=localStorage.getItem('earny-lang')||'th'}catch(e){}
-const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',via:'เซฟโดย ',backday:'กลับไปดูทั้งวัน',feed:'โพสต์อัปเดตล่าสุด',yday:'เมื่อวาน',nofeed:'ยังไม่มีโพสต์ในช่วง 7 วันที่ผ่านมา',morefeed:'ดูเพิ่ม',less:'ย่อ',us:[' วัน',' ชม.',' นาที'],cap:'แคปชันเต็ม',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
+const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',allposts:'ดูโพสต์ทั้งหมด',allpostsH:'โพสต์ทั้งหมด',pcnt:' โพสต์',olderm:'โหลดเดือนก่อนหน้า',nofeed2:'ยังไม่มีโพสต์',via:'เซฟโดย ',backday:'กลับไปดูทั้งวัน',feed:'โพสต์อัปเดตล่าสุด',yday:'เมื่อวาน',nofeed:'ยังไม่มีโพสต์ในช่วง 7 วันที่ผ่านมา',morefeed:'ดูเพิ่ม',less:'ย่อ',us:[' วัน',' ชม.',' นาที'],cap:'แคปชันเต็ม',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
  MTH:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MFULL:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],DOW:['อา','จ','อ','พ','พฤ','ศ','ส'],DOWF:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์']},
-en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',via:'saved by ',backday:'Back to this day',feed:'Latest posts',yday:'Yesterday',nofeed:'No posts in the past 7 days',morefeed:'Show more',less:'Show less',us:['d','h','m'],cap:'Full caption',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
+en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',allposts:'See all posts',allpostsH:'All posts',pcnt:' posts',olderm:'Load earlier months',nofeed2:'No posts yet',via:'saved by ',backday:'Back to this day',feed:'Latest posts',yday:'Yesterday',nofeed:'No posts in the past 7 days',morefeed:'Show more',less:'Show less',us:['d','h','m'],cap:'Full caption',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
  MTH:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MFULL:['January','February','March','April','May','June','July','August','September','October','November','December'],DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}};
 const T=k=>S[L][k];const yr=y=>L==='en'?y:y+543;
 const PFX=[[/^instagram/i,'IG'],[/^tiktok/i,'TikTok']];
@@ -356,7 +357,6 @@ function detail(e,back){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',
  const d=$('det');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;$('detX').onclick=()=>d.close();if(back)$('detBack').onclick=()=>daySheet(back)}
 $('det').addEventListener('click',ev=>{if(ev.target.id==='det')ev.target.close()});
 
-let feedAll=false;
 const OFFICIAL=['@earn.muien'];const isOff=e=>OFFICIAL.includes((e.account||'').toLowerCase());
 const agoS=e=>{const st=startOf(e),now=new Date(),ms=Math.max(0,now-st);
  if(!e.start){const dd=Math.round((pd(ymd(now))-pd(ymd(st)))/864e5);if(dd<=0)return T('today');if(dd===1)return T('yday');return st.getDate()+' '+MTH[st.getMonth()]}
@@ -364,9 +364,18 @@ const agoS=e=>{const st=startOf(e),now=new Date(),ms=Math.max(0,now-st);
  const y=new Date(now);y.setDate(y.getDate()-1);if(ymd(y)===ymd(st))return T('yday');
  return st.getDate()+' '+MTH[st.getMonth()]+(st.getFullYear()!==now.getFullYear()?' '+yr(st.getFullYear()):'')};
 const pico=e=>/^instagram/i.test(e.platform||'')?mi('ig',18):/^tiktok/i.test(e.platform||'')?mi('tt',18):ico('post',18);
-function feed(){const now=new Date();const wk=new Date(now-7*864e5);const ps=data.filter(e=>e.cat==='post'&&startOf(e)<=now&&startOf(e)>=wk).sort((a,b)=>startOf(b)-startOf(a));
- if(!ps.length)return `<p class="empty">${T('nofeed')}</p>`;const show=feedAll?ps:ps.slice(0,5);
- return `<div class="feed">${show.map(e=>`<a class="row" href="${esc(e.url||'#')}" target="_blank" rel="noopener"><span class="pi">${pico(e)}</span><span class="rt"><b>${esc(tr(e,'title'))}</b><small>${esc(e.platform||'')}${e.account?' · '+(isOff(e)?`<span class="oa">${esc(e.account)} ★</span>`:esc(e.account)):''}${e.via?' · '+T('via')+esc(e.via):''}</small></span><span class="ag">${esc(agoS(e))} ↗</span></a>`).join('')}${ps.length>5?`<button class="morebtn" id="feedMore">${feedAll?T('less'):T('morefeed')+' ('+(ps.length-5)+')'}</button>`:''}</div>`}
+const rowH=(e,right)=>`<a class="row" href="${esc(e.url||'#')}" target="_blank" rel="noopener"><span class="pi">${pico(e)}</span><span class="rt"><b>${esc(tr(e,'title'))}</b><small>${esc(e.platform||'')}${e.account?' · '+(isOff(e)?`<span class="oa">${esc(e.account)} ★</span>`:esc(e.account)):''}${e.via?' · '+T('via')+esc(e.via):''}</small></span><span class="ag">${right?esc(right)+' ':''}↗</span></a>`;
+const allPosts=()=>{const now=new Date();return data.filter(e=>e.cat==='post'&&startOf(e)<=now).sort((a,b)=>startOf(b)-startOf(a))};
+function feed(){const now=new Date();const wk=new Date(now-7*864e5);const all=allPosts(),ps=all.filter(e=>startOf(e)>=wk);
+ const btn=all.length?`<button class="morebtn" id="feedAll">${T('allposts')} ›</button>`:'';
+ if(!ps.length)return `<p class="empty">${T('nofeed')}</p>`+(btn?`<div class="feed">${btn}</div>`:'');
+ return `<div class="feed">${ps.slice(0,5).map(e=>rowH(e,agoS(e))).join('')}${btn}</div>`}
+let archMonths=3;
+function archive(){const ps=allPosts();if(!ps.length)return `<p class="empty">${T('nofeed2')}</p>`;
+ const now=new Date(),groups=[];for(const e of ps){const d=startOf(e),mk=d.getFullYear()+'-'+d.getMonth();let g=groups[groups.length-1];if(!g||g.k!==mk){g={k:mk,d,days:[]};groups.push(g)}const dk=ymd(d);let dd=g.days[g.days.length-1];if(!dd||dd.k!==dk){dd={k:dk,d,items:[]};g.days.push(dd)}dd.items.push(e)}
+ const dayLbl=d=>{const n=Math.round((pd(ymd(now))-pd(ymd(d)))/864e5);return n===0?T('today'):n===1?T('yday'):`${DOWF[d.getDay()]} ${d.getDate()} ${MTH[d.getMonth()]}`};
+ const shown=groups.slice(0,archMonths);
+ return shown.map(g=>`<div class="mhead"><h2>${MFULL[g.d.getMonth()]} ${yr(g.d.getFullYear())}</h2><span>${g.days.reduce((a,x)=>a+x.items.length,0)}${T('pcnt')}</span></div><div class="feed">${g.days.map(dd=>`<div class="dlbl">${esc(dayLbl(dd.d))}</div>${dd.items.map(e=>rowH(e,e.start||'')).join('')}`).join('')}</div>`).join('')+(groups.length>archMonths?`<button class="morebtn" id="archMore">${T('olderm')}</button>`:'')}
 function timeline(){
  const now=new Date(),list=shown().filter(e=>e.cat!=='post'&&endOf(e)>=now);if(!list.length)return `<p class="empty">${T('empty')}</p>`;
  let out='',last='';for(const e of list){const d=pd(e.date),k=d.getFullYear()+'-'+d.getMonth();if(k!==last){const cnt=list.filter(x=>{const y=pd(x.date);return y.getFullYear()+'-'+y.getMonth()===k}).length;out+=`<div class="mhead"><h2>${MFULL[d.getMonth()]} ${yr(d.getFullYear())}</h2><span>${cnt}${L==='en'&&cnt===1?' mission':T('cnt')}</span></div>`;last=k}out+=card(e)}
@@ -383,12 +392,13 @@ function month(){
 function render(){
  $('addBtn').hidden=!admin();
  const onlyPost=filter.size===1&&filter.has('post'),withPost=!filter.size||filter.has('post');
- $('view').innerHTML=month()+(onlyPost?'':'<h2 class="sec">'+T('allm')+'</h2>'+timeline())+(withPost?'<h2 class="sec">'+T('feed')+'</h2>'+feed():'');chips();next()}
+ $('view').innerHTML=month()+(onlyPost?'<h2 class="sec" id="postsec">'+T('allpostsH')+'</h2>'+archive():'<h2 class="sec">'+T('allm')+'</h2>'+timeline()+(withPost?'<h2 class="sec">'+T('feed')+'</h2>'+feed():''));chips();next()}
 addEventListener('hashchange',render);
 
 $('chips').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;const c=b.dataset.c;if(!c)filter.clear();else filter.has(c)?filter.delete(c):filter.add(c);render()};
 $('view').onclick=async ev=>{const t=ev.target;
- if(t.id==='feedMore'){feedAll=!feedAll;render()}
+ if(t.id==='feedAll'){filter=new Set(['post']);render();const ch=document.querySelector('.chip[data-c=post]');if(ch)$('chips').scrollLeft=ch.offsetLeft-40;const h=$('postsec');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(t.id==='archMore'){archMonths+=3;render()}
  else if(t.id==='tog'){calOpen=!calOpen;try{localStorage.setItem('earny-cal',calOpen?'1':'0')}catch(e){}render()}
  else if(t.id==='prev'){cur.setMonth(cur.getMonth()-1);render()}
  else if(t.id==='nxt'){cur.setMonth(cur.getMonth()+1);render()}
