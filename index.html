@@ -174,7 +174,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .dgb ul{margin:6px 0;padding-left:20px;color:var(--ink);font-size:15px}.dgb li{margin:4px 0}
 @media(max-width:720px){.dg{grid-template-columns:1fr}}
 .cell[data-jump]{cursor:pointer}
-.acts .mainb{justify-content:center}
+.acts .mainb{justify-content:center}.acts .pri{background:var(--aqua);color:#1b2745;border-color:var(--aqua);font-weight:700}
 @media(max-width:600px){
  .wrap{padding:0 14px}
  .hgrid{gap:14px;padding:6px 0 26px;text-align:center}
@@ -229,6 +229,8 @@ dialog h2{font-size:24px;margin-bottom:12px}
 {
 const CATS={event:{n:'อีเวนต์',en:'Event',c:'#E89B5B'},air:{n:'ออกอากาศ',en:'On air',c:'#f5c99a'},special:{n:'วันพิเศษ',en:'Special day',c:'#F6B5C6'},post:{n:'โพสต์',en:'Post',c:'#BFE7EA'},vote:{n:'โหวต',en:'Vote',c:'#FFD45C'}};
 const SAMPLE=[
+{id:'ig-Dg4hgavSSqs',cat:'post',date:'2026-12-13',start:'16:09',platform:'Instagram Reels',account:'@itsme_muien',url:'https://www.instagram.com/reel/Dg4hgavSSqs/',title:'หนาวจังมากอดเค้าที ☺️',title_en:'So cold… come give me a hug ☺️',desc:'เอินเอินลงรีลใหม่ใน Instagram',desc_en:'EarnEarn posted a new reel on Instagram.',tag:'#เอินเอินฟาติมา #earnearnfatima'},
+{id:'ig-Dg40RfNyvK0',cat:'post',date:'2026-12-13',start:'18:53',platform:'Instagram Reels',account:'@itsme_muien',url:'https://www.instagram.com/reel/Dg40RfNyvK0/',title:'เจ้าเด็กทำงานน ✌🏻',title_en:'Hard-working kid ✌🏻',desc:'เอินเอินลงรีลใหม่ใน Instagram',desc_en:'EarnEarn posted a new reel on Instagram.',tag:'#เอินเอินฟาติมา #earnearnfatima'},
 {id:'bday2027',title:'สุขสันต์วันเกิดเอินเอิน',title_en:'Happy Birthday EarnEarn',date:'2027-03-06',cat:'special'},
 {id:'tbo2026',title:'โหวต TBO Awards 2026',title_en:'Vote: TBO Awards 2026',poster_en:'tbo2026_en',desc_en:'Let’s send our support to EarnEarn and her work at the Thailand Box Office Awards 2026 on LINE TODAY!',date:'2026-12-12',endDate:'2027-01-05',cat:'vote',place:'LINE TODAY',watch:'',poster:'tbo2026',
 desc:'มาร่วมส่งพลังสนับสนุนเอินเอินและผลงานของเอินเอิน กับ Thailand Box Office Awards 2026 บน LINE TODAY กันนะคับ!',
@@ -252,9 +254,9 @@ const $=id=>document.getElementById(id);
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let L='th';try{L=localStorage.getItem('earny-lang')||'th'}catch(e){}
-const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',chat:'ส่งหลักฐานใน LINE OpenChat',
+const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
  MTH:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MFULL:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],DOW:['อา','จ','อ','พ','พฤ','ศ','ส'],DOWF:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์']},
-en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',chat:'Send proof on LINE OpenChat',
+en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
  MTH:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MFULL:['January','February','March','April','May','June','July','August','September','October','November','December'],DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}};
 const T=k=>S[L][k];const yr=y=>L==='en'?y:y+543;
 const tr=(o,k)=>L==='en'&&o[k+'_en']?o[k+'_en']:o[k];const cn=c=>L==='en'?c.en:c.n;
@@ -270,7 +272,8 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 $('stars').innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()*1.3).toFixed(2)})"></i>`).join('');
 
 const startOf=e=>{const d=pd(e.date);if(e.start){const[h,m]=e.start.split(':');d.setHours(h,m)}return d};
-const endOf=e=>{const d=pd(e.endDate||e.date);if(e.end){const[h,m]=e.end.split(':');d.setHours(h,m)}else d.setHours(23,59,59);return d};
+const POSTDAYS=3;
+const endOf=e=>{if(e.cat==='post'){const d=startOf(e);d.setDate(d.getDate()+POSTDAYS);return d}const d=pd(e.endDate||e.date);if(e.end){const[h,m]=e.end.split(':');d.setHours(h,m)}else d.setHours(23,59,59);return d};
 const sorted=()=>[...data].sort((a,b)=>startOf(a)-startOf(b));
 
 function next(){
@@ -293,29 +296,32 @@ const gcal=e=>{const z=s=>s.replace(/[-:]/g,'');let d;if(e.start){d=z(e.date)+'T
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&text='+encodeURIComponent(tr(e,'title'))+'&dates='+d+'&location='+encodeURIComponent(e.place||'')+'&details='+encodeURIComponent([e.watch&&T('watchc')+e.watch,tr(e,'desc'),e.tag,e.note].filter(Boolean).join('\n'))};
 
 const soon=e=>{const ms=startOf(e)-new Date();const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.ceil(ms/6e4)),2];return T('inx')+n+T('u')[i]+(L==='en'&&n>1?'s':'')};
+const ago=e=>{const ms=new Date()-startOf(e);if(ms<6e4)return T('ago')[2];const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.floor(ms/6e4),2];return T('ago')[0]+n+T('u')[i]+(L==='en'&&n>1?'s':'')+T('ago')[1]};
+const isPost=e=>e.cat==='post'&&e.url;
+const via=e=>e.platform?`<span>📱 <b>${esc(e.platform)}${e.account?' '+esc(e.account):''}</b></span>`:'';
 function card(e){
  const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
  const w=(e.watch||'').split(',').map(s=>s.trim()).filter(Boolean);
  return `<article data-id="${esc(e.id)}" class="ev ${endOf(e)<now?'past':''} ${today?'today':''}">
  <div class="dbox" style="background:${c.c}"><b>${d.getDate()}</b><span>${MTH[d.getMonth()]}</span><span style="display:block;font-weight:500">${DOWF[d.getDay()]}</span></div>
- <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
+ <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${e.cat==='post'&&!future?'<span class="tag">'+esc(ago(e))+'</span>':today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
  <h3>${esc(tr(e,'title'))}</h3>
- <div class="meta"><span>🕒 <b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
+ <div class="meta"><span>🕒 <b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${via(e)}${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${w.length?`<div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
  ${e.note?`<p style="margin:10px 0 0;font-size:14px;color:var(--mute)">${esc(tr(e,'note'))}</p>`:''}
- <div class="acts"><button class="mainb" data-open="${esc(e.id)}">${T('more')}</button><a class="mainb" href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal')}</a>${e.tag?`<button data-copy="${esc(e.tag)}">${T('copytag')}</button>`:''}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('link')}</a>`:''}${admin()?`<button data-edit="${esc(e.id)}">แก้ไข</button><button class="del" data-del="${esc(e.id)}">ลบ</button>`:''}</div>
+ <div class="acts">${isPost(e)?`<a class="mainb pri" href="${esc(e.url)}" target="_blank" rel="noopener">${T('openpost')} ↗</a><button class="mainb" data-open="${esc(e.id)}">${T('more')}</button>`:`<button class="mainb" data-open="${esc(e.id)}">${T('more')}</button><a class="mainb" href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal')}</a>`}${e.tag?`<button data-copy="${esc(e.tag)}">${T('copytag')}</button>`:''}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('link')}</a>`:''}${admin()?`<button data-edit="${esc(e.id)}">แก้ไข</button><button class="del" data-del="${esc(e.id)}">ลบ</button>`:''}</div>
  </div></article>`}
 
 function detail(e){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',').map(x=>x.trim()).filter(Boolean),img=POSTERS[tr(e,'poster')]||tr(e,'poster');
  const h=`<button class="x" id="detX" aria-label="${T('close')}">×</button><div class="dg" style="${img?'':'grid-template-columns:1fr'}">${img?`<img src="${esc(img)}" alt="${T('poster')}${esc(tr(e,'title'))}">`:''}<div class="dgb">
  <span class="tag" style="--tc:${c.c}">${cn(c)}</span><h2>${esc(tr(e,'title'))}</h2>
- <div class="meta"><span>🗓️ <b>${esc(fmtDate(e))}</b></span>${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
+ <div class="meta"><span>🗓️ <b>${esc(fmtDate(e))}</b></span>${via(e)}${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${e.desc?`<p>${esc(tr(e,'desc'))}</p>`:''}
  ${e.polls&&e.polls.length?`<h4>${T('polls')}</h4>${e.polls.map(p=>`<div class="poll"><div><small>${esc(tr(p,'cat'))}</small><b>${T('vote')} “${esc(tr(p,'pick'))}”</b></div><a href="${esc(p.url)}" target="_blank" rel="noopener">${T('go')}</a></div>`).join('')}`:''}
  ${w.length?`<h4>${T('watch')}</h4><div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
  ${e.gift?(g=>`<h4>🎁 Giveaway</h4><p>${esc(g.how)}</p>${g.chat?`<a class="chat" href="${esc(g.chat)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>${T('chat')}</a>`:''}<ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${g.announce?`<p>${esc(g.announce)}</p>`:''}`)(tr(e,'gift')):''}
  ${e.note?`<h4>${T('note')}</h4><p>${esc(tr(e,'note'))}</p>`:''}
- <div class="acts"><a href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal2')}</a>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('src')}</a>`:''}</div>
+ <div class="acts">${isPost(e)?`<a class="chat" style="background:var(--aqua);color:#1b2745;flex:1" href="${esc(e.url)}" target="_blank" rel="noopener">${T('openpost')} ↗</a>${e.tag?`<button data-copy="${esc(e.tag)}">${T('copytag')}</button>`:''}`:`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal2')}</a>`}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('src')}</a>`:''}</div>
  </div></div>`;
  const d=$('det');d.innerHTML=h;d.showModal();d.scrollTop=0;$('detX').onclick=()=>d.close()}
 $('det').addEventListener('click',ev=>{if(ev.target.id==='det')ev.target.close()});
