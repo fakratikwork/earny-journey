@@ -35,12 +35,12 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 @keyframes tw{50%{opacity:.15}}
 .hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:28px 0 40px}
 .brand{display:flex;justify-content:center;align-items:center;gap:8px;font-family:Quicksand,"Noto Sans Thai",sans-serif;font-weight:700;letter-spacing:.14em;color:#FFEAD3;font-size:16px;padding-top:18px;position:relative}
-.brand b{color:var(--org)}.lgimg{height:72px;width:auto;display:block}.brand{margin-bottom:36px}.dlg{height:44px;width:auto;display:block}
+.brand b{color:var(--org)}.lgimg{height:46px;width:auto;display:block}.brand.brand{justify-content:flex-start;padding-left:72px;padding-top:12px}.dlg{height:44px;width:auto;display:block}
 .lang{position:absolute;right:18px;top:12px;z-index:3;display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(191,231,234,.25);border-radius:999px;padding:3px;backdrop-filter:blur(8px)}
 .lang button{border:0;background:none;color:var(--mute);font-weight:700;font-size:13px;min-width:44px;min-height:36px;border-radius:999px}
 .lang button[aria-pressed=true]{background:var(--aqua);color:#1b2745}
 .hero .wrap{position:relative}
-@media(max-width:600px){.brand{font-size:13px;letter-spacing:.08em;gap:6px}.brand .lgimg{height:58px}.lang{right:8px;top:10px;padding:2px}.lang button{min-width:38px;min-height:32px;font-size:12px}}
+@media(max-width:600px){.brand{font-size:13px;letter-spacing:.08em;gap:6px}.brand .lgimg{height:42px}.lang{right:8px;top:10px;padding:2px}.lang button{min-width:38px;min-height:32px;font-size:12px}}
 .hero h1{font-size:clamp(34px,5.5vw,52px);color:var(--cream)}
 .next{background:var(--cream);color:#2B3A55;border-radius:22px;padding:18px 20px;max-width:460px;box-shadow:0 0 0 6px rgba(191,231,234,.12)}
 .next small{font-weight:700;color:var(--rust)}
