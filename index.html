@@ -243,6 +243,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 {
 const CATS={event:{n:'อีเวนต์',en:'Event',c:'#E89B5B'},air:{n:'ออกอากาศ',en:'On air',c:'#f5c99a'},special:{n:'วันพิเศษ',en:'Special day',c:'#F6B5C6'},post:{n:'โพสต์',en:'Post',c:'#BFE7EA'},vote:{n:'โหวต',en:'Vote',c:'#FFD45C'}};
 const SAMPLE=[
+{id:'air-sotsoimala-ep1',cat:'air',date:'2026-04-22',title:'ออนแอร์ สอดสร้อยมาลา EP.1',title_en:'The Bangkok Red Opera EP.1 airs',watch:'ช่อง ONE31, oneD',watch_en:'ONE31, oneD',link:'https://www.oned.net/video/6391440152112',desc:'ซีรีส์ย้อนยุคจากช่อง ONE31 ตอนแรก ดูย้อนหลังได้ที่ oneD',desc_en:'The first episode of the ONE31 period drama. Rewatch on oneD.'},
 {id:'ig-Df4FhCwH_eM',cat:'post',date:'2026-11-18',start:'15:33',platform:'Instagram',account:'@earn.muien',url:'https://www.instagram.com/p/Df4FhCwH_eM/',title:'มัจฉะแลกเเว่น',title_en:'Trading matcha for glasses'},
 {id:'ig-Df1YolqH5QB',cat:'post',date:'2026-11-17',start:'14:22',platform:'Instagram',account:'@earn.muien',url:'https://www.instagram.com/p/Df1YolqH5QB/',title:'Mango sweetness meets Teadore cuteness 🥭🐘✨',caption:'Mango sweetness meets Teadore cuteness from @chagee.th 🥭🐘✨\n\nCelebrate CHAGEE’s 9th Anniversary with a drink from the BO·YA Mango Jasmine Green Milk Tea and bring Teadore home!',tag:'#CHAGEETH #CHAGEETOGETHER #CHAGEE9YearsTogether #CHAGEEBOYAMango #CHAGEETeadore'},
 {id:'ig-DgZuI3Qn56q',cat:'post',date:'2026-12-01',start:'17:03',platform:'Instagram',account:'@earn.muien',url:'https://www.instagram.com/p/DgZuI3Qn56q/',title:'Cherishing every Moment 🖤'},
@@ -338,7 +339,7 @@ const mi=(k,sz=15)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill=
 const via=e=>e.platform?`<span>${mi('phone')}<b>${esc(e.platform)}</b>${e.account?` <b>${accH(e)}</b>`:''}</span>${e.via?`<span>${T('via')}${esc(e.via)}</span>`:''}${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
 function card(e){
  const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
- const w=(e.watch||'').split(',').map(s=>s.trim()).filter(Boolean);
+ const w=(tr(e,'watch')||'').split(',').map(s=>s.trim()).filter(Boolean);
  return `<article data-id="${esc(e.id)}" class="ev ${endOf(e)<now?'past':''} ${today?'today':''}">
  <div class="dbox" style="background:${c.c}"><b>${d.getDate()}</b><span>${MTH[d.getMonth()]}</span><span style="display:block;font-weight:500">${(L==="en"?DOW:DOWF)[d.getDay()]}</span></div>
  <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${e.cat==='post'&&!future?'<span class="tag">'+esc(ago(e))+'</span>':today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
@@ -354,7 +355,7 @@ function daySheet(k){const d0=pd(k),evs=dayEvs(k),dl=$('det');
  dl.innerHTML=`<button class="x" id="detX" aria-label="${T('close')}">×</button><div class="day"><h2>${DOWF[d0.getDay()]} ${fd(d0)}</h2><p>${evs.length}${T('cnt')}</p>${evs.map(e=>{const c=CATS[e.cat]||CATS.event,multi=e.endDate&&e.endDate!==e.date;return `<button class="drow" data-dopen="${esc(e.id)}"><b class="ib" style="--tc:${c.c}">${ico(e.cat,16)}</b><span class="rt"><b>${esc(ttl(e))}</b><small>${esc(cn(c))}${multi?' · '+esc(fmtDate(e)):e.start?' · '+esc(e.start)+T('hr'):e.cat==='post'?'':' · '+T('allday')}</small></span><span class="ag">›</span></button>`}).join('')}</div>`;
  if(!dl.open)dl.showModal();dl.scrollTop=0;$('detX').onclick=()=>dl.close();
  dl.querySelectorAll('[data-dopen]').forEach(b=>b.onclick=()=>{const e=data.find(x=>x.id===b.dataset.dopen);if(e)detail(e,k)})}
-function detail(e,back){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',').map(x=>x.trim()).filter(Boolean),img=POSTERS[tr(e,'poster')]||tr(e,'poster');
+function detail(e,back){const c=CATS[e.cat]||CATS.event,w=(tr(e,'watch')||'').split(',').map(x=>x.trim()).filter(Boolean),img=POSTERS[tr(e,'poster')]||tr(e,'poster');
  const h=`<button class="x" id="detX" aria-label="${T('close')}">×</button><div class="dg" style="${img?'':'grid-template-columns:1fr'}">${img?`<img src="${esc(img)}" alt="${T('poster')}${esc(ttl(e))}">`:''}<div class="dgb">
  ${back?`<button class="back" id="detBack">‹ ${T('backday')}</button><br>`:''}<span class="tag" style="--tc:${c.c}">${cn(c)}</span><h2>${esc(ttl(e))}</h2>
  <div class="meta"><span>${mi('clock')}<b>${esc(fmtDate(e))}</b></span>${via(e)}${e.place?`<span>${mi('pin')}<b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
