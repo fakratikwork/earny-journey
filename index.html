@@ -259,6 +259,8 @@ const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็�
 en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
  MTH:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MFULL:['January','February','March','April','May','June','July','August','September','October','November','December'],DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}};
 const T=k=>S[L][k];const yr=y=>L==='en'?y:y+543;
+const PFX=[[/^instagram/i,'IG'],[/^tiktok/i,'TikTok']];
+const ttl=e=>{const p=e.cat==='post'&&PFX.find(([r])=>r.test(e.platform||''));return (p?`[${p[1]} update] `:'')+tr(e,'title')};
 const tr=(o,k)=>L==='en'&&o[k+'_en']?o[k+'_en']:o[k];const cn=c=>L==='en'?c.en:c.n;
 let MTH,MFULL,DOW,DOWF;
 function setLang(l){L=l;try{localStorage.setItem('earny-lang',l)}catch(e){}({MTH,MFULL,DOW,DOWF}=S[L]);document.documentElement.lang=L;
@@ -280,7 +282,7 @@ function next(){
  const now=new Date();const n=sorted().find(e=>endOf(e)>=now);const box=$('next');box.style.cursor=n?'pointer':'';box.onclick=n?()=>detail(n):null;
  if(!n){box.innerHTML=`<small>${T('next')}</small><h3>${T('none')}</h3>`;return}
  const live=startOf(n)<=now;
- box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(tr(n,'title'))}</h3><div>${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div style="margin-top:10px;font-size:13px;font-weight:700">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd" style="margin-top:6px"></div>';
+ box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(ttl(n))}</h3><div>${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div style="margin-top:10px;font-size:13px;font-weight:700">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd" style="margin-top:6px"></div>';
  {const tgt=live?endOf(n):startOf(n);const t=()=>{const s=Math.max(0,(tgt-new Date())/1000);if(s===0&&!t.done){t.done=1;setTimeout(next,1200)}const el=$('cd');if(!el)return;el.innerHTML=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)].map((v,i)=>[v,T('cd')[i]]).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')};t();clearInterval(next.i);next.i=setInterval(t,1000)}
 }
 const fd=d=>`${d.getDate()} ${MTH[d.getMonth()]} ${yr(d.getFullYear())}`;
@@ -293,7 +295,7 @@ function chips(){
 const shown=()=>sorted().filter(e=>!filter.size||filter.has(e.cat));
 
 const gcal=e=>{const z=s=>s.replace(/[-:]/g,'');let d;if(e.start){d=z(e.date)+'T'+z(e.start)+'00/'+z(e.date)+'T'+z(e.end||e.start)+'00'}else{const n=pd(e.endDate||e.date);n.setDate(n.getDate()+1);d=z(e.date)+'/'+z(ymd(n))}
- return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&text='+encodeURIComponent(tr(e,'title'))+'&dates='+d+'&location='+encodeURIComponent(e.place||'')+'&details='+encodeURIComponent([e.watch&&T('watchc')+e.watch,tr(e,'desc'),e.tag,e.note].filter(Boolean).join('\n'))};
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Bangkok&text='+encodeURIComponent(ttl(e))+'&dates='+d+'&location='+encodeURIComponent(e.place||'')+'&details='+encodeURIComponent([e.watch&&T('watchc')+e.watch,tr(e,'desc'),e.tag,e.note].filter(Boolean).join('\n'))};
 
 const soon=e=>{const ms=startOf(e)-new Date();const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.ceil(ms/6e4)),2];return T('inx')+n+T('u')[i]+(L==='en'&&n>1?'s':'')};
 const ago=e=>{const ms=new Date()-startOf(e);if(ms<6e4)return T('ago')[2];const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.floor(ms/6e4),2];return T('ago')[0]+n+T('u')[i]+(L==='en'&&n>1?'s':'')+T('ago')[1]};
@@ -305,7 +307,7 @@ function card(e){
  return `<article data-id="${esc(e.id)}" class="ev ${endOf(e)<now?'past':''} ${today?'today':''}">
  <div class="dbox" style="background:${c.c}"><b>${d.getDate()}</b><span>${MTH[d.getMonth()]}</span><span style="display:block;font-weight:500">${DOWF[d.getDay()]}</span></div>
  <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${e.cat==='post'&&!future?'<span class="tag">'+esc(ago(e))+'</span>':today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
- <h3>${esc(tr(e,'title'))}</h3>
+ <h3>${esc(ttl(e))}</h3>
  <div class="meta"><span>🕒 <b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${via(e)}${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${w.length?`<div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
  ${e.note?`<p style="margin:10px 0 0;font-size:14px;color:var(--mute)">${esc(tr(e,'note'))}</p>`:''}
@@ -313,8 +315,8 @@ function card(e){
  </div></article>`}
 
 function detail(e){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',').map(x=>x.trim()).filter(Boolean),img=POSTERS[tr(e,'poster')]||tr(e,'poster');
- const h=`<button class="x" id="detX" aria-label="${T('close')}">×</button><div class="dg" style="${img?'':'grid-template-columns:1fr'}">${img?`<img src="${esc(img)}" alt="${T('poster')}${esc(tr(e,'title'))}">`:''}<div class="dgb">
- <span class="tag" style="--tc:${c.c}">${cn(c)}</span><h2>${esc(tr(e,'title'))}</h2>
+ const h=`<button class="x" id="detX" aria-label="${T('close')}">×</button><div class="dg" style="${img?'':'grid-template-columns:1fr'}">${img?`<img src="${esc(img)}" alt="${T('poster')}${esc(ttl(e))}">`:''}<div class="dgb">
+ <span class="tag" style="--tc:${c.c}">${cn(c)}</span><h2>${esc(ttl(e))}</h2>
  <div class="meta"><span>🗓️ <b>${esc(fmtDate(e))}</b></span>${via(e)}${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${e.desc?`<p>${esc(tr(e,'desc'))}</p>`:''}
  ${e.polls&&e.polls.length?`<h4>${T('polls')}</h4>${e.polls.map(p=>`<div class="poll"><div><small>${esc(tr(p,'cat'))}</small><b>${T('vote')} “${esc(tr(p,'pick'))}”</b></div><a href="${esc(p.url)}" target="_blank" rel="noopener">${T('go')}</a></div>`).join('')}`:''}
@@ -334,7 +336,7 @@ function timeline(){
 function month(){
  const y=cur.getFullYear(),m=cur.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),list=shown(),t=ymd(new Date());
  const rows=Math.ceil((first.getDay()+new Date(y,m+1,0).getDate())/7);let cells='';for(let i=0;i<rows*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d);const evs=list.filter(e=>e.date<=k&&k<=(e.endDate||e.date));
-  cells+=`<div class="cell ${d.getMonth()!==m?'out':''} ${k===t?'now':''}" ${evs.length?`data-jump="${esc(evs[0].id)}" role="button" tabindex="0" aria-label="${d.getDate()} ${MFULL[d.getMonth()]}: ${esc(evs.map(e=>tr(e,'title')).join(', '))}"`:''}><span class="n">${d.getDate()}</span><div class="evs">${evs.slice(0,3).map(e=>`<span class="pill" title="${esc(tr(e,'title'))}"><b class="ib" style="--tc:${(CATS[e.cat]||CATS.event).c}">${ico(e.cat,13)}</b><span class="pt">${esc(tr(e,'title'))}</span></span>`).join('')}${evs.length>3?`<span class="more">+${evs.length-3}</span>`:''}</div></div>`}
+  cells+=`<div class="cell ${d.getMonth()!==m?'out':''} ${k===t?'now':''}" ${evs.length?`data-jump="${esc(evs[0].id)}" role="button" tabindex="0" aria-label="${d.getDate()} ${MFULL[d.getMonth()]}: ${esc(evs.map(e=>ttl(e)).join(', '))}"`:''}><span class="n">${d.getDate()}</span><div class="evs">${evs.slice(0,3).map(e=>`<span class="pill" title="${esc(ttl(e))}"><b class="ib" style="--tc:${(CATS[e.cat]||CATS.event).c}">${ico(e.cat,13)}</b><span class="pt">${esc(ttl(e))}</span></span>`).join('')}${evs.length>3?`<span class="more">+${evs.length-3}</span>`:''}</div></div>`}
  const ms=ymd(first),me=ymd(new Date(y,m+1,0));const inMonth=list.filter(e=>e.date<=me&&(e.endDate||e.date)>=ms);
  return `<div class="cal ${calOpen?'':'shut'}"><div class="calh"><div class="nav"><button id="prev" aria-label="${T('prev')}">‹</button><h2>${MFULL[m]} ${yr(y)}</h2><button id="nxt" aria-label="${T('nxt')}">›</button></div><button class="tg" id="tog" aria-expanded="${calOpen}">${calOpen?T('shut'):T('open')}</button></div>
  <div class="grid7">${DOW.map(d=>`<div class="dow">${d}</div>`).join('')}${cells}</div></div>`}
