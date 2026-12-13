@@ -123,7 +123,7 @@ main{padding:26px 0 60px;background:url("data:image/svg+xml,%3Csvg xmlns='http:/
 .calh .nav{display:flex;align-items:center;gap:10px}.calh h2{white-space:nowrap}@media(max-width:600px){.calh h2{font-size:18px}.calh .nav{gap:6px}}
 .cal.shut .grid7{display:none}.cal.shut .calh{margin-bottom:0}
 .watch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.watch a,.watch span{font-size:13px;border-radius:8px;padding:5px 10px;background:#2a3961;color:var(--aqua);text-decoration:none}
+.watch a,.watch span{font-size:13px;border-radius:8px;padding:5px 10px;background:#2a3961;color:var(--aqua);text-decoration:none}.watch a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;background:rgba(191,231,234,.16);box-shadow:inset 0 0 0 1px rgba(191,231,234,.4);font-weight:700}.watch a:hover{background:rgba(191,231,234,.26)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .acts a,.acts button{font-size:13px;border:1px solid var(--line);background:none;border-radius:999px;min-height:36px;padding:0 12px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .acts .del{color:#f3a28a}
@@ -243,7 +243,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 {
 const CATS={event:{n:'อีเวนต์',en:'Event',c:'#E89B5B'},air:{n:'ออกอากาศ',en:'On air',c:'#f5c99a'},special:{n:'วันพิเศษ',en:'Special day',c:'#F6B5C6'},post:{n:'โพสต์',en:'Post',c:'#BFE7EA'},vote:{n:'โหวต',en:'Vote',c:'#FFD45C'}};
 const SAMPLE=[
-{id:'air-sotsoimala-ep1',cat:'air',date:'2026-04-22',start:'20:30',title:'ออนแอร์ สอดสร้อยมาลา EP.1',title_en:'The Bangkok Red Opera EP.1 airs',watch:'ช่อง ONE31, oneD',watch_en:'ONE31, oneD',link:'https://www.oned.net/video/6391440152112',desc:'ซีรีส์ย้อนยุคจากช่อง ONE31 ตอนแรก ดูย้อนหลังได้ที่ oneD',desc_en:'The first episode of the ONE31 period drama. Rewatch on oneD.'},
+{id:'air-sotsoimala-ep1',cat:'air',date:'2026-04-22',start:'20:30',title:'ออนแอร์ สอดสร้อยมาลา EP.1',title_en:'The Bangkok Red Opera EP.1 airs',watch:'oneD',wl:{oneD:'https://www.oned.net/video/6391440152112'},desc:'ซีรีส์ย้อนยุคจากช่อง ONE31 ตอนแรก ดูย้อนหลังได้ที่ oneD',desc_en:'The first episode of the ONE31 period drama. Rewatch on oneD.'},
 {id:'ig-Df4FhCwH_eM',cat:'post',date:'2026-11-18',start:'15:33',platform:'Instagram',account:'@earn.muien',url:'https://www.instagram.com/p/Df4FhCwH_eM/',title:'มัจฉะแลกเเว่น',title_en:'Trading matcha for glasses'},
 {id:'ig-Df1YolqH5QB',cat:'post',date:'2026-11-17',start:'14:22',platform:'Instagram',account:'@earn.muien',url:'https://www.instagram.com/p/Df1YolqH5QB/',title:'Mango sweetness meets Teadore cuteness 🥭🐘✨',caption:'Mango sweetness meets Teadore cuteness from @chagee.th 🥭🐘✨\n\nCelebrate CHAGEE’s 9th Anniversary with a drink from the BO·YA Mango Jasmine Green Milk Tea and bring Teadore home!',tag:'#CHAGEETH #CHAGEETOGETHER #CHAGEE9YearsTogether #CHAGEEBOYAMango #CHAGEETeadore'},
 {id:'ig-DgZuI3Qn56q',cat:'post',date:'2026-12-01',start:'17:03',platform:'Instagram',account:'@earn.muien',url:'https://www.instagram.com/p/DgZuI3Qn56q/',title:'Cherishing every Moment 🖤'},
@@ -337,6 +337,7 @@ const isPost=e=>e.cat==='post'&&e.url;
 const MI={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',phone:'<rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 18h2"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',tt:'<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.6 2.6 2.4 4.3 5 4.5"/>'};
 const mi=(k,sz=15)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
 const via=e=>e.platform?`<span>${mi('phone')}<b>${esc(e.platform)}</b>${e.account?` <b>${accH(e)}</b>`:''}</span>${e.via?`<span>${T('via')}${esc(e.via)}</span>`:''}${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
+const wch=e=>x=>e.wl&&e.wl[x]?`<a href="${esc(e.wl[x])}" target="_blank" rel="noopener">▶ ${esc(x)} ↗</a>`:`<span>▶ ${esc(x)}</span>`;
 function card(e){
  const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
  const w=(tr(e,'watch')||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -345,7 +346,7 @@ function card(e){
  <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${e.cat==='post'&&!future?'<span class="tag">'+esc(ago(e))+'</span>':today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
  <h3>${esc(ttl(e))}</h3>
  <div class="meta"><span>${mi('clock')}<b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${via(e)}${e.place?`<span>${mi('pin')}<b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
- ${w.length?`<div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
+ ${w.length?`<div class="watch">${w.map(wch(e)).join('')}</div>`:''}
  ${e.note?`<p style="margin:10px 0 0;font-size:14px;color:var(--mute)">${esc(tr(e,'note'))}</p>`:''}
  <div class="acts">${isPost(e)?`<a class="mainb pri" href="${esc(e.url)}" target="_blank" rel="noopener">${T('openpost')} ↗</a><button class="mainb" data-open="${esc(e.id)}">${T('more')}</button>`:`<button class="mainb pri" data-open="${esc(e.id)}">${T('more')}</button><a class="mainb ghost" href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal')}</a>`}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('link')}</a>`:''}${admin()?`<button data-edit="${esc(e.id)}">แก้ไข</button><button class="del" data-del="${esc(e.id)}">ลบ</button>`:''}</div>
  </div></article>`}
@@ -361,7 +362,7 @@ function detail(e,back){const c=CATS[e.cat]||CATS.event,w=(tr(e,'watch')||'').sp
  <div class="meta"><span>${mi('clock')}<b>${esc(fmtDate(e))}</b></span>${via(e)}${e.place?`<span>${mi('pin')}<b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${e.desc?`<p>${esc(tr(e,'desc'))}</p>`:''}${e.caption?`<h4>${T('cap')}</h4><p style="white-space:pre-line;color:var(--ink)">${esc(tr(e,'caption'))}</p>`:''}
  ${e.polls&&e.polls.length?`<h4>${T('polls')}</h4>${e.polls.map(p=>`<div class="poll"><div><small>${esc(tr(p,'cat'))}</small><b>${T('vote')} “${esc(tr(p,'pick'))}”</b></div><a href="${esc(p.url)}" target="_blank" rel="noopener">${T('go')}</a></div>`).join('')}`:''}
- ${w.length?`<h4>${T('watch')}</h4><div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
+ ${w.length?`<h4>${T('watch')}</h4><div class="watch">${w.map(wch(e)).join('')}</div>`:''}
  ${e.gift?(g=>`<h4>🎁 Giveaway</h4><p>${esc(g.how)}</p>${g.chat?`<a class="chat" href="${esc(g.chat)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>${T('chat')}</a>`:''}<ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${g.announce?`<p>${esc(g.announce)}</p>`:''}`)(tr(e,'gift')):''}
  ${e.note?`<h4>${T('note')}</h4><p>${esc(tr(e,'note'))}</p>`:''}
  <div class="acts">${isPost(e)?`<a class="chat" style="background:var(--aqua);color:#1b2745;flex:1" href="${esc(e.url)}" target="_blank" rel="noopener">${T('openpost')} ↗</a>`:`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal2')}</a>`}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('src')}</a>`:''}</div>
