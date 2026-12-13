@@ -110,6 +110,7 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 .chip[aria-pressed=true]{background:var(--card);border-color:var(--aqua)}
 .addb{border:0;background:var(--org);color:#2B3A55;font-weight:700;border-radius:999px;min-height:40px;padding:0 16px}
 </style>
+<div id="barSentinel" style="height:1px;margin-bottom:-1px"></div>
 <nav class="bar" id="schedBar"><div class="wrap">
 <div class="chips" id="chips"></div>
 <button class="addb" id="addBtn" hidden>+ เพิ่มภารกิจ</button>
@@ -213,7 +214,7 @@ main{padding:26px 0 60px;background:url("data:image/svg+xml,%3Csvg xmlns='http:/
 .dnav a[aria-current=page] svg{color:var(--aqua);opacity:1}
 .dnav a[data-pg=search]{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 16px 16px;padding-top:6px}
 .dfoot{margin-top:auto;color:var(--mute);font-size:12px}
-.bar .wrap{padding-left:72px}
+.bar .wrap{transition:padding-left .25s ease}.bar.stuck .wrap{padding-left:72px}
 .brand{min-height:46px}
 /* glass + light */
 .glass,.fact,.educ,.tl .tb,.wk,.aw,.hit,.sbox{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(5,10,30,.18)}
@@ -618,6 +619,7 @@ bg.onclick=()=>setDr(!dr.classList.contains('open'));sc.onclick=()=>setDr(false)
 dr.addEventListener('click',e=>{const a=e.target.closest('a');if(a){setDr(false);if(a.dataset.pg==='schedule'){e.preventDefault();if(location.hash&&location.hash!=='#admin')location.hash='';route()}scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.key==='Escape')setDr(false)});
 
+try{new IntersectionObserver(([en])=>$('schedBar').classList.toggle('stuck',!en.isIntersecting&&en.boundingClientRect.top<0)).observe($('barSentinel'))}catch(e){$('schedBar').classList.add('stuck')}
 setLang(L);route();
 setInterval(()=>{if(!document.querySelector('dialog[open]'))render()},60000);
 }
