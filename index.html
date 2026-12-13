@@ -187,7 +187,7 @@ main{padding:26px 0 60px;background:url("data:image/svg+xml,%3Csvg xmlns='http:/
 .st{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;border-radius:8px;padding:3px 10px;background:rgba(255,212,92,.15);color:var(--star);box-shadow:inset 0 0 0 1px rgba(255,212,92,.35)}
 .sbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:0 16px;min-height:56px}
 .sbox input{flex:1;border:0;background:none;font-size:17px;color:var(--ink);outline:0;min-height:54px}
-.sbox:focus-within{border-color:var(--aqua)}
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}.sclr{flex:none;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:var(--ink);cursor:pointer;padding:0}.sclr[hidden]{display:none}.sclr:hover{background:rgba(191,231,234,.25)}.sbox:focus-within{border-color:var(--aqua)}
 .sres h4{font-size:14px;color:var(--aqua);margin:22px 0 8px}
 .sres mark{background:rgba(255,212,92,.3);color:var(--cream);border-radius:3px;padding:0 2px}
 .hit{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border-radius:14px;padding:12px;margin-bottom:8px;color:var(--ink);text-decoration:none;border:0;width:100%;text-align:start}
@@ -636,7 +636,7 @@ function searchIdx(){const out=[];
  for(const w of WORKS)out.push({g:'work',w,txt:[w.t,w.t_en,w.d,w.d_en].join(' ')});
  for(const a of AWARDS)out.push({g:'aw',a,txt:[a.org,a.t,a.t_en,a.w,a.w_en,(a.orgs||[]).join(' ')].join(' ')});
  for(const t of PROFILE.tl)(L==='en'?t.l_en:t.l).forEach((l,i)=>out.push({g:'prof',t,l,txt:[t.l[i],t.l_en[i],t.sub].join(' ')}));return out}
-function sresults(){const q=sq.trim();if(!q)return `<p class="plead" style="margin-top:16px">${T2('try')}</p><div class="chipsS">${['สอดสร้อยมาลา','Longines','@earn.muien','TBO'].map(x=>`<a href="#search" data-q="${x}">${x}</a>`).join('')}</div>`;
+function sresults(){const q=sq.trim();if(!q)return `<p class="plead" style="margin-top:16px">${T2('try')}</p><div class="chipsS">${['สอดสร้อยมาลา','CELINE','Longines','@earn.muien','TBO'].map(x=>`<a href="#search" data-q="${x}">${x}</a>`).join('')}</div>`;
  const ql=q.toLowerCase(),hits=searchIdx().filter(x=>x.txt.toLowerCase().includes(ql));if(!hits.length)return `<p class="empty">${T2('nores')} “${esc(q)}”</p>`;
  const G=[['ev','g_ev'],['work','g_work'],['aw','g_aw'],['prof','g_prof'],['post','g_post']];
  return `<p class="plead" style="margin-top:14px">${T2('found')}${hits.length}${T2('items')}</p>`+G.map(([g,k])=>{const hs=hits.filter(x=>x.g===g);if(!hs.length)return'';return `<h4>${T2(k)} · ${hs.length}</h4>`+hs.map(x=>{
@@ -645,7 +645,7 @@ function sresults(){const q=sq.trim();if(!q)return `<p class="plead" style="marg
   if(x.w)return `<a class="hit" href="#works"><b class="ib" style="--tc:var(--aqua);width:34px;height:34px">${ico('air',16)}</b><span class="rt"><b>${hl(tr(x.w,'t'),q)}</b><small>${WT[x.w.type][L==='en'?1:0]} · ${hl(tr(x.w,'d'),q)}</small></span><span class="ag">›</span></a>`;
   if(x.a)return `<a class="hit" href="#awards"><b class="ib" style="--tc:var(--star);width:34px;height:34px">${awIco}</b><span class="rt"><b>${hl(tr(x.a,'t'),q)}</b><small>${hl(tr(x.a,'w'),q)} · ${hl(x.a.org||(x.a.orgs||[]).join(', '),q)}</small></span><span class="ag">›</span></a>`;
   return `<a class="hit" href="#profile"><b class="ib" style="--tc:var(--cream);width:34px;height:34px">${ico('special',16)}</b><span class="rt"><b>${hl(x.l,q)}</b><small>${esc(yrs(tr(x.t,'y')))}</small></span><span class="ag">›</span></a>`}).join('')}).join('')}
-function pgSearch(){return `<div class="pg"><label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sq" type="search" autocomplete="off" placeholder="${T2('sph')}" value="${esc(sq)}"></label><div class="sres" id="sres">${sresults()}</div></div>`}
+function pgSearch(){return `<div class="pg"><label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sq" type="search" autocomplete="off" placeholder="${T2('sph')}" value="${esc(sq)}"><button type="button" class="sclr" id="sclr" aria-label="Clear"${sq?'':' hidden'}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label><div class="sres" id="sres">${sresults()}</div></div>`}
 let lastPg=null;
 const PAGES=['schedule','profile','works','awards','search'];
 const PGI={schedule:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',profile:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',works:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 3l4 3 4-3M10 10.5v5l4-2.5z"/>',awards:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'};
@@ -662,7 +662,7 @@ function route(){const h=location.hash.slice(1);page=['profile','works','awards'
  $('pagerS').innerHTML='';
  if(sch){render();return}
  $('pageView').innerHTML=banner(page)+{profile:pgProfile,works:pgWorks,awards:pgAwards,search:pgSearch}[page]()+pager(page);
- if(page==='search'){const i=$('sq');i.oninput=()=>{sq=i.value;$('sres').innerHTML=sresults()};if(innerWidth>700)i.focus()}}
+ if(page==='search'){const i=$('sq');const c=$('sclr');i.oninput=()=>{sq=i.value;c.hidden=!sq;$('sres').innerHTML=sresults()};c.onclick=ev=>{ev.preventDefault();i.value='';sq='';c.hidden=true;$('sres').innerHTML=sresults();i.focus()};if(innerWidth>700)i.focus()}}
 $('pageView').addEventListener('click',ev=>{const t=ev.target.closest('[data-open],[data-q]');if(!t)return;if(t.dataset.q){ev.preventDefault();sq=t.dataset.q;route();return}const e=data.find(x=>x.id===t.dataset.open);if(e)detail(e)});
 
 const dr=$('drawer'),bg=$('burger'),sc=$('scrim');
