@@ -107,15 +107,15 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 <style>
 main{padding:26px 0 50px;background:linear-gradient(var(--bg),var(--bg2))}
 .note{color:var(--mute);font-size:13px;margin:0 0 18px}
-.mhead{display:flex;align-items:baseline;gap:12px;margin:26px 0 12px}
-.mhead h2{font-size:24px;color:var(--aqua)}.mhead span{color:var(--mute);font-size:14px}
-.ev{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;background:var(--card);border-radius:18px;padding:20px;margin-bottom:14px;border:1px solid transparent}
+.mhead{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}
+.mhead h2{font-size:15px;color:var(--aqua);font-weight:700}.mhead span{color:var(--mute);font-size:13px}
+.ev{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;background:rgba(255,255,255,.04);border-radius:20px;padding:20px 22px;margin-bottom:12px;border:1px solid transparent}
 .ev.past{opacity:.5}
-.ev.today{border-color:var(--star);box-shadow:0 0 24px rgba(255,212,92,.18)}
-.dbox{text-align:center;border-radius:14px;padding:8px 0;color:#2B3A55;align-self:start}
-.dbox b{display:block;font:700 30px/1 "Noto Sans Thai"}.dbox span{font-size:12px;font-weight:700}
+.ev.today{background:rgba(255,212,92,.06);border-color:rgba(255,212,92,.55);box-shadow:0 0 28px rgba(255,212,92,.12)}
+.dbox{text-align:center;border-radius:12px;padding:7px 0;color:#2B3A55;align-self:start}
+.dbox b{display:block;font:700 24px/1.1 "Noto Sans Thai"}.dbox span{font-size:11px;font-weight:700}
 .ev h3{font-size:20px;line-height:1.3;margin:0 0 8px;color:var(--cream);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.ev .acts{margin-top:16px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px}.meta>span{display:inline-flex;align-items:center;gap:6px}.meta svg{flex:none;opacity:.75}
 .meta b{color:var(--ink);font-weight:500}
 .tag{--tc:var(--aqua);display:inline-flex;align-items:center;font-size:13px;font-weight:700;line-height:1.4;border-radius:8px;padding:3px 10px;color:var(--tc);background:color-mix(in srgb,var(--tc) 15%,rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--tc) 32%,transparent);backdrop-filter:blur(8px)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -124,7 +124,7 @@ main{padding:26px 0 50px;background:linear-gradient(var(--bg),var(--bg2))}
 .cal.shut .grid7{display:none}.cal.shut .calh{margin-bottom:0}
 .watch{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .watch a,.watch span{font-size:13px;border-radius:8px;padding:5px 10px;background:#2a3961;color:var(--aqua);text-decoration:none}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .acts a,.acts button{font-size:13px;border:1px solid var(--line);background:none;border-radius:999px;min-height:36px;padding:0 12px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .acts .del{color:#f3a28a}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
@@ -174,7 +174,15 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .dgb ul{margin:6px 0;padding-left:20px;color:var(--ink);font-size:15px}.dgb li{margin:4px 0}
 @media(max-width:720px){.dg{grid-template-columns:1fr}}
 .cell[data-jump]{cursor:pointer}
-.acts .mainb{justify-content:center}.acts .pri{background:var(--aqua);color:#1b2745;border-color:var(--aqua);font-weight:700}
+.acts .mainb{justify-content:center}.acts .pri{background:var(--aqua);color:#1b2745;border-color:var(--aqua);font-weight:700;padding:0 18px}.ev:not(.today) .acts .pri{background:none;color:var(--aqua);border-color:rgba(191,231,234,.45)}.acts .ghost{border-color:transparent;color:var(--aqua)}.acts .ghost:hover{background:rgba(191,231,234,.08)}
+.sec{font-size:26px;color:var(--cream);margin:44px 0 4px}.sec+p.sub{margin:0 0 14px;color:var(--mute);font-size:14px}
+.feed{background:rgba(255,255,255,.04);border-radius:20px;padding:6px;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;text-decoration:none;color:var(--ink);min-height:60px}
+.row+.row{box-shadow:0 -1px 0 rgba(255,255,255,.06)}.row:hover{background:rgba(255,255,255,.05)}
+.pi{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(191,231,234,.12);color:var(--aqua)}
+.rt{flex:1;min-width:0}.rt b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag{flex:none;color:var(--mute);font-size:13px}
+.morebtn{display:block;width:100%;border:0;background:none;color:var(--aqua);min-height:44px;font-size:14px;font-weight:500;border-radius:14px}
 @media(max-width:600px){
  .wrap{padding:0 14px}
  .hgrid{gap:14px;padding:6px 0 26px;text-align:center}
@@ -188,12 +196,11 @@ dialog h2{font-size:24px;margin-bottom:12px}
  main{padding:18px 0 40px}
  .cal{padding:10px;border-radius:16px}.calh{margin-bottom:6px}.calh button{width:40px;height:40px}.calh .tg{min-height:40px;padding:0 12px}
  .grid7{gap:3px}.cell{min-height:46px;padding:4px;border-radius:8px}.dow{font-size:11px}
- .ev{padding:16px;border-radius:16px;grid-template-columns:56px minmax(0,1fr);gap:12px}
- .dbox b{font-size:24px}.dbox span{font-size:11px}
+ .ev{padding:16px;border-radius:18px;grid-template-columns:50px minmax(0,1fr);gap:14px}
+ .dbox b{font-size:21px}.dbox span{font-size:10px}.sec{font-size:22px;margin-top:36px}
  .ev h3{font-size:18px}.meta{font-size:13px;flex-direction:column;gap:2px}
- .ev .acts{display:grid;grid-template-columns:1fr 1fr;margin-left:-68px;margin-top:14px}
+ .ev .acts{display:flex;margin-left:-64px;margin-top:14px}.ev .acts .pri{flex:1}
  .ev .acts>*{min-height:44px;justify-content:center;font-size:14px}
- .ev .acts .mainb:first-child{background:var(--aqua);color:#1b2745;border-color:var(--aqua);font-weight:700}
  #det{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
  .dg>img{max-height:52vh;object-fit:contain;width:100%}
  .dgb{padding:18px 16px 24px}.dgb h2{font-size:22px}
@@ -256,9 +263,9 @@ const $=id=>document.getElementById(id);
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let L='th';try{L=localStorage.getItem('earny-lang')||'th'}catch(e){}
-const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',cap:'แคปชันเต็ม',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
+const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',feed:'อัปเดตล่าสุด',nofeed:'ยังไม่มีอัปเดต',morefeed:'ดูเพิ่ม',less:'ย่อ',us:[' วัน',' ชม.',' นาที'],cap:'แคปชันเต็ม',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
  MTH:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MFULL:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],DOW:['อา','จ','อ','พ','พฤ','ศ','ส'],DOWF:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์']},
-en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',cap:'Full caption',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
+en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with ONE Entertainment, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',feed:'Latest updates',nofeed:'No updates yet',morefeed:'Show more',less:'Show less',us:['d','h','m'],cap:'Full caption',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
  MTH:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MFULL:['January','February','March','April','May','June','July','August','September','October','November','December'],DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}};
 const T=k=>S[L][k];const yr=y=>L==='en'?y:y+543;
 const PFX=[[/^instagram/i,'IG'],[/^tiktok/i,'TikTok']];
@@ -281,7 +288,7 @@ const endOf=e=>{if(e.cat==='post'){const d=startOf(e);d.setDate(d.getDate()+POST
 const sorted=()=>[...data].sort((a,b)=>startOf(a)-startOf(b));
 
 function next(){
- const now=new Date();const n=sorted().find(e=>endOf(e)>=now);const box=$('next');box.style.cursor=n?'pointer':'';box.onclick=n?()=>detail(n):null;
+ const now=new Date();const n=sorted().find(e=>e.cat!=='post'&&endOf(e)>=now);const box=$('next');box.style.cursor=n?'pointer':'';box.onclick=n?()=>detail(n):null;
  if(!n){box.innerHTML=`<small>${T('next')}</small><h3>${T('none')}</h3>`;return}
  const live=startOf(n)<=now;
  box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(ttl(n))}</h3><div>${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div style="margin-top:10px;font-size:13px;font-weight:700">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd" style="margin-top:6px"></div>';
@@ -302,7 +309,9 @@ const gcal=e=>{const z=s=>s.replace(/[-:]/g,'');let d;if(e.start){d=z(e.date)+'T
 const soon=e=>{const ms=startOf(e)-new Date();const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.ceil(ms/6e4)),2];return T('inx')+n+T('u')[i]+(L==='en'&&n>1?'s':'')};
 const ago=e=>{const ms=new Date()-startOf(e);if(ms<6e4)return T('ago')[2];const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.floor(ms/6e4),2];return T('ago')[0]+n+T('u')[i]+(L==='en'&&n>1?'s':'')+T('ago')[1]};
 const isPost=e=>e.cat==='post'&&e.url;
-const via=e=>e.platform?`<span>📱 <b>${esc(e.platform)}${e.account?' '+esc(e.account):''}</b></span>${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
+const MI={clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',phone:'<rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 18h2"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>',tt:'<path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.6 2.6 2.4 4.3 5 4.5"/>'};
+const mi=(k,sz=15)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[k]}</svg>`;
+const via=e=>e.platform?`<span>${mi('phone')}<b>${esc(e.platform)}${e.account?' '+esc(e.account):''}</b></span>${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
 function card(e){
  const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
  const w=(e.watch||'').split(',').map(s=>s.trim()).filter(Boolean);
@@ -310,16 +319,16 @@ function card(e){
  <div class="dbox" style="background:${c.c}"><b>${d.getDate()}</b><span>${MTH[d.getMonth()]}</span><span style="display:block;font-weight:500">${DOWF[d.getDay()]}</span></div>
  <div><div class="tags"><span class="tag" style="--tc:${c.c};gap:5px">${ico(e.cat,13)}${cn(c)}</span>${e.cat==='post'&&!future?'<span class="tag">'+esc(ago(e))+'</span>':today?'<span class="tag">'+T('ongoing')+'</span>':future?'<span class="tag" style="--tc:#FFEAD3">'+esc(soon(e))+'</span>':''}</div>
  <h3>${esc(ttl(e))}</h3>
- <div class="meta"><span>🕒 <b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${via(e)}${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
+ <div class="meta"><span>${mi('clock')}<b>${multi?esc(fmtDate(e)):e.start?esc(e.start)+(e.end?'–'+esc(e.end):'')+T('hr'):T('allday')}</b></span>${via(e)}${e.place?`<span>${mi('pin')}<b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${w.length?`<div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
  ${e.note?`<p style="margin:10px 0 0;font-size:14px;color:var(--mute)">${esc(tr(e,'note'))}</p>`:''}
- <div class="acts">${isPost(e)?`<a class="mainb pri" href="${esc(e.url)}" target="_blank" rel="noopener">${T('openpost')} ↗</a><button class="mainb" data-open="${esc(e.id)}">${T('more')}</button>`:`<button class="mainb" data-open="${esc(e.id)}">${T('more')}</button><a class="mainb" href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal')}</a>`}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('link')}</a>`:''}${admin()?`<button data-edit="${esc(e.id)}">แก้ไข</button><button class="del" data-del="${esc(e.id)}">ลบ</button>`:''}</div>
+ <div class="acts">${isPost(e)?`<a class="mainb pri" href="${esc(e.url)}" target="_blank" rel="noopener">${T('openpost')} ↗</a><button class="mainb" data-open="${esc(e.id)}">${T('more')}</button>`:`<button class="mainb pri" data-open="${esc(e.id)}">${T('more')}</button><a class="mainb ghost" href="${esc(gcal(e))}" target="_blank" rel="noopener">${T('addcal')}</a>`}${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${T('link')}</a>`:''}${admin()?`<button data-edit="${esc(e.id)}">แก้ไข</button><button class="del" data-del="${esc(e.id)}">ลบ</button>`:''}</div>
  </div></article>`}
 
 function detail(e){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',').map(x=>x.trim()).filter(Boolean),img=POSTERS[tr(e,'poster')]||tr(e,'poster');
  const h=`<button class="x" id="detX" aria-label="${T('close')}">×</button><div class="dg" style="${img?'':'grid-template-columns:1fr'}">${img?`<img src="${esc(img)}" alt="${T('poster')}${esc(ttl(e))}">`:''}<div class="dgb">
  <span class="tag" style="--tc:${c.c}">${cn(c)}</span><h2>${esc(ttl(e))}</h2>
- <div class="meta"><span>🗓️ <b>${esc(fmtDate(e))}</b></span>${via(e)}${e.place?`<span>📍 <b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
+ <div class="meta"><span>${mi('clock')}<b>${esc(fmtDate(e))}</b></span>${via(e)}${e.place?`<span>${mi('pin')}<b>${esc(e.place)}</b></span>`:''}${e.tag?`<span style="color:var(--org)">${esc(e.tag)}</span>`:''}</div>
  ${e.desc?`<p>${esc(tr(e,'desc'))}</p>`:''}${e.caption?`<h4>${T('cap')}</h4><p style="white-space:pre-line;color:var(--ink)">${esc(tr(e,'caption'))}</p>`:''}
  ${e.polls&&e.polls.length?`<h4>${T('polls')}</h4>${e.polls.map(p=>`<div class="poll"><div><small>${esc(tr(p,'cat'))}</small><b>${T('vote')} “${esc(tr(p,'pick'))}”</b></div><a href="${esc(p.url)}" target="_blank" rel="noopener">${T('go')}</a></div>`).join('')}`:''}
  ${w.length?`<h4>${T('watch')}</h4><div class="watch">${w.map(x=>`<span>▶ ${esc(x)}</span>`).join('')}</div>`:''}
@@ -330,8 +339,14 @@ function detail(e){const c=CATS[e.cat]||CATS.event,w=(e.watch||'').split(',').ma
  const d=$('det');d.innerHTML=h;d.showModal();d.scrollTop=0;$('detX').onclick=()=>d.close()}
 $('det').addEventListener('click',ev=>{if(ev.target.id==='det')ev.target.close()});
 
+let feedAll=false;
+const agoS=e=>{const ms=Math.max(0,new Date()-startOf(e));const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.floor(ms/6e4)),2];return n+T('us')[i]};
+const pico=e=>/^instagram/i.test(e.platform||'')?mi('ig',18):/^tiktok/i.test(e.platform||'')?mi('tt',18):ico('post',18);
+function feed(){const now=new Date();const ps=data.filter(e=>e.cat==='post'&&startOf(e)<=now).sort((a,b)=>startOf(b)-startOf(a));
+ if(!ps.length)return `<p class="empty">${T('nofeed')}</p>`;const show=feedAll?ps:ps.slice(0,5);
+ return `<div class="feed">${show.map(e=>`<a class="row" href="${esc(e.url||'#')}" target="_blank" rel="noopener"><span class="pi">${pico(e)}</span><span class="rt"><b>${esc(tr(e,'title'))}</b><small>${esc(e.platform||'')}${e.account?' · '+esc(e.account):''}</small></span><span class="ag">${esc(agoS(e))} ↗</span></a>`).join('')}${ps.length>5?`<button class="morebtn" id="feedMore">${feedAll?T('less'):T('morefeed')+' ('+(ps.length-5)+')'}</button>`:''}</div>`}
 function timeline(){
- const now=new Date(),list=shown().filter(e=>endOf(e)>=now);if(!list.length)return `<p class="empty">${T('empty')}</p>`;
+ const now=new Date(),list=shown().filter(e=>e.cat!=='post'&&endOf(e)>=now);if(!list.length)return `<p class="empty">${T('empty')}</p>`;
  let out='',last='';for(const e of list){const d=pd(e.date),k=d.getFullYear()+'-'+d.getMonth();if(k!==last){const cnt=list.filter(x=>{const y=pd(x.date);return y.getFullYear()+'-'+y.getMonth()===k}).length;out+=`<div class="mhead"><h2>${MFULL[d.getMonth()]} ${yr(d.getFullYear())}</h2><span>${cnt}${L==='en'&&cnt===1?' mission':T('cnt')}</span></div>`;last=k}out+=card(e)}
  return out}
 
@@ -345,12 +360,14 @@ function month(){
 
 function render(){
  $('addBtn').hidden=!admin();
- $('view').innerHTML=month()+'<h2 style="font-size:28px;color:var(--cream);margin:36px 0 0">'+T('allm')+'</h2>'+timeline();chips();next()}
+ const onlyPost=filter.size===1&&filter.has('post'),withPost=!filter.size||filter.has('post');
+ $('view').innerHTML=month()+(onlyPost?'':'<h2 class="sec">'+T('allm')+'</h2>'+timeline())+(withPost?'<h2 class="sec">'+T('feed')+'</h2>'+feed():'');chips();next()}
 addEventListener('hashchange',render);
 
 $('chips').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;const c=b.dataset.c;if(!c)filter.clear();else filter.has(c)?filter.delete(c):filter.add(c);render()};
 $('view').onclick=async ev=>{const t=ev.target;
- if(t.id==='tog'){calOpen=!calOpen;try{localStorage.setItem('earny-cal',calOpen?'1':'0')}catch(e){}render()}
+ if(t.id==='feedMore'){feedAll=!feedAll;render()}
+ else if(t.id==='tog'){calOpen=!calOpen;try{localStorage.setItem('earny-cal',calOpen?'1':'0')}catch(e){}render()}
  else if(t.id==='prev'){cur.setMonth(cur.getMonth()-1);render()}
  else if(t.id==='nxt'){cur.setMonth(cur.getMonth()+1);render()}
  else if(t.dataset.copy){try{await navigator.clipboard.writeText(t.dataset.copy);toast(T('copied')+t.dataset.copy)}catch(e){toast(T('nocopy'))}}
