@@ -229,8 +229,8 @@ dialog h2{font-size:24px;margin-bottom:12px}
 {
 const CATS={event:{n:'อีเวนต์',en:'Event',c:'#E89B5B'},air:{n:'ออกอากาศ',en:'On air',c:'#f5c99a'},special:{n:'วันพิเศษ',en:'Special day',c:'#F6B5C6'},post:{n:'โพสต์',en:'Post',c:'#BFE7EA'},vote:{n:'โหวต',en:'Vote',c:'#FFD45C'}};
 const SAMPLE=[
-{id:'ig-Dg4hgavSSqs',cat:'post',date:'2026-12-13',start:'16:09',platform:'Instagram Reels',account:'@itsme_muien',url:'https://www.instagram.com/reel/Dg4hgavSSqs/',title:'หนาวจังมากอดเค้าที ☺️',title_en:'So cold… come give me a hug ☺️',tag:'#เอินเอินฟาติมา #earnearnfatima'},
-{id:'ig-Dg40RfNyvK0',cat:'post',date:'2026-12-13',start:'18:53',platform:'Instagram Reels',account:'@itsme_muien',url:'https://www.instagram.com/reel/Dg40RfNyvK0/',title:'เจ้าเด็กทำงานน ✌🏻',title_en:'Hard-working kid ✌🏻',tag:'#เอินเอินฟาติมา #earnearnfatima'},
+{id:'ig-Dg4hgavSSqs',cat:'post',date:'2026-12-13',start:'16:09',platform:'Instagram Reels',account:'@itsme_muien',accnote:'บัญชีพี่สาวเอินเอิน',accnote_en:'EarnEarn’s sister’s account',url:'https://www.instagram.com/reel/Dg4hgavSSqs/',title:'หนาวจังมากอดเค้าที ☺️',title_en:'So cold… come give me a hug ☺️',tag:'#เอินเอินฟาติมา #earnearnfatima'},
+{id:'ig-Dg40RfNyvK0',cat:'post',date:'2026-12-13',start:'18:53',platform:'Instagram Reels',account:'@itsme_muien',accnote:'บัญชีพี่สาวเอินเอิน',accnote_en:'EarnEarn’s sister’s account',url:'https://www.instagram.com/reel/Dg40RfNyvK0/',title:'เจ้าเด็กทำงานน ✌🏻',title_en:'Hard-working kid ✌🏻',tag:'#เอินเอินฟาติมา #earnearnfatima'},
 {id:'bday2027',title:'สุขสันต์วันเกิดเอินเอิน',title_en:'Happy Birthday EarnEarn',date:'2027-03-06',cat:'special'},
 {id:'tbo2026',title:'โหวต TBO Awards 2026',title_en:'Vote: TBO Awards 2026',poster_en:'tbo2026_en',desc_en:'Let’s send our support to EarnEarn and her work at the Thailand Box Office Awards 2026 on LINE TODAY!',date:'2026-12-12',endDate:'2027-01-05',cat:'vote',place:'LINE TODAY',watch:'',poster:'tbo2026',
 desc:'มาร่วมส่งพลังสนับสนุนเอินเอินและผลงานของเอินเอิน กับ Thailand Box Office Awards 2026 บน LINE TODAY กันนะคับ!',
@@ -298,7 +298,7 @@ const gcal=e=>{const z=s=>s.replace(/[-:]/g,'');let d;if(e.start){d=z(e.date)+'T
 const soon=e=>{const ms=startOf(e)-new Date();const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.max(1,Math.ceil(ms/6e4)),2];return T('inx')+n+T('u')[i]+(L==='en'&&n>1?'s':'')};
 const ago=e=>{const ms=new Date()-startOf(e);if(ms<6e4)return T('ago')[2];const[n,i]=ms>=864e5?[Math.floor(ms/864e5),0]:ms>=36e5?[Math.floor(ms/36e5),1]:[Math.floor(ms/6e4),2];return T('ago')[0]+n+T('u')[i]+(L==='en'&&n>1?'s':'')+T('ago')[1]};
 const isPost=e=>e.cat==='post'&&e.url;
-const via=e=>e.platform?`<span>📱 <b>${esc(e.platform)}${e.account?' '+esc(e.account):''}</b></span>`:'';
+const via=e=>e.platform?`<span>📱 <b>${esc(e.platform)}${e.account?' '+esc(e.account):''}</b></span>${e.accnote?`<span>👤 ${esc(tr(e,'accnote'))}</span>`:''}`:'';
 function card(e){
  const c=CATS[e.cat]||CATS.event,d=pd(e.date),now=new Date(),today=startOf(e)<=now&&endOf(e)>=now,future=startOf(e)>now,multi=e.endDate&&e.endDate!==e.date;
  const w=(e.watch||'').split(',').map(s=>s.trim()).filter(Boolean);
