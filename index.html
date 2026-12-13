@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="Earny Journey - EarnEarn Fatima Fanclub">
 <meta name="twitter:description" content="อัปเดตตารางงาน โหวต และข่าวสารของเอินเอิน ฟาติมา ในที่เดียว เว็บไซต์ที่จัดทำโดยแฟนคลับ">
 <meta name="twitter:image" content="https://earny-journey.vercel.app/og-v2.jpg">
-<meta name="claude:search" content="A fan-made artist schedule web app in a deep-space theme with aqua, orange-brown and star-yellow accents. Visitors see a countdown to the next event, browse upcoming events as a timeline or month calendar, filter by category, and add events to their own calendar. Admins can add events in the page. Like a fandom schedule tracker or idol calendar.">
+<meta name="claude:search" content="A fan-made artist schedule and profile web app in a deep-space theme with aqua, orange-brown and star-yellow accents. Visitors see a countdown to the next event, browse upcoming events as a timeline or month calendar, filter by category, and add events to their own calendar. Admins can add events in the page. Like a fandom schedule tracker or idol calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111a30;--bg2:#18233f;--card:#1e2a4b;--line:#2f3d63;--ink:#fff3e6;--mute:#aab6cf;--aqua:#BFE7EA;--org:#E89B5B;--rust:#D46743;--star:#FFD45C;--cream:#FFEAD3}
@@ -60,7 +60,7 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 .dot{position:absolute;border-radius:50%}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.orbit{max-width:300px;order:-1}}
 </style>
-<header class="hero">
+<header class="hero" id="hero">
 <div class="stars" id="stars"></div>
 <div class="wrap">
 <div class="lang" role="group" aria-label="Language"><button data-lang="th">TH</button><button data-lang="en">EN</button></div>
@@ -86,6 +86,17 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 </div>
 </div>
 </header>
+<button class="burger" id="burger" aria-label="เมนู" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="เมนู" aria-hidden="true">
+<div class="dhead"><span class="dbrand">EARNY <b>JOURNEY</b></span></div>
+<nav class="dnav"><a href="#" data-pg="schedule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i="n_sched">ตารางภารกิจ</span></a>
+<a href="#profile" data-pg="profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span data-i="n_prof">โปรไฟล์</span></a>
+<a href="#works" data-pg="works"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 3l4 3 4-3M10 10.5v5l4-2.5z"/></svg><span data-i="n_works">ผลงาน</span></a>
+<a href="#awards" data-pg="awards"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg><span data-i="n_aw">รางวัล</span></a>
+<a href="#search" data-pg="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span data-i="n_search">ค้นหา</span></a></nav>
+<p class="dfoot">Earny Journey - EarnEarn Fatima Fanclub</p>
+</aside>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:rgba(17,26,48,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
@@ -99,7 +110,7 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 .chip[aria-pressed=true]{background:var(--card);border-color:var(--aqua)}
 .addb{border:0;background:var(--org);color:#2B3A55;font-weight:700;border-radius:999px;min-height:40px;padding:0 16px}
 </style>
-<nav class="bar"><div class="wrap">
+<nav class="bar" id="schedBar"><div class="wrap">
 <div class="chips" id="chips"></div>
 <button class="addb" id="addBtn" hidden>+ เพิ่มภารกิจ</button>
 </div></nav>
@@ -140,10 +151,88 @@ main{padding:26px 0 60px;background:url("data:image/svg+xml,%3Csvg xmlns='http:/
 .evs{display:flex;flex-direction:column;gap:3px;margin-top:4px}.pill{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden}.pt{overflow:hidden;text-overflow:ellipsis}.more{font-size:11px;color:var(--mute)}.cell.out .ib{opacity:.45}
 @media(max-width:600px){.cell{min-height:58px}.evs{flex-direction:row;flex-wrap:wrap;gap:2px}.pt{display:none}.pill .ib{width:20px;height:20px}.pill .ib svg{width:12px;height:12px}.ev{grid-template-columns:60px minmax(0,1fr);gap:12px}}
 </style>
-<main><div class="wrap">
+<main id="schedMain"><div class="wrap">
 
 <div id="view"></div>
 </div></main>
+<style>
+.hero.compact .orbit,.hero.compact .next{display:none}.hero.compact .hgrid{grid-template-columns:1fr;padding:22px 0 30px}.hero.compact h1{margin:0!important;font-size:clamp(30px,5vw,44px)}
+#pageMain{padding:28px 0 70px;min-height:60vh;background:inherit}
+.pg h2.sec:first-child{margin-top:0}
+.plead{color:var(--mute);margin:-4px 0 18px;font-size:14px}
+.pcard{background:rgba(255,255,255,.04);border-radius:20px;padding:22px}
+.pgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
+.pphoto{border-radius:24px;overflow:hidden;border:3px solid var(--aqua);aspect-ratio:4/5;box-shadow:0 0 50px rgba(191,231,234,.25)}.pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:6px}
+.fact{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px}.fact small{display:block;color:var(--mute);font-size:12px}.fact b{font-weight:500}.fact.tbd b{color:var(--mute);font-weight:400;font-style:italic}
+.chipsS{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chipsS a{color:var(--aqua);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(191,231,234,.1)}
+.wk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;background:rgba(255,255,255,.04);border-radius:18px;padding:18px;margin-bottom:10px}
+.wk .yr{font-weight:700;color:var(--aqua);font-size:15px;padding-top:2px}
+.wk h3{font-size:18px;color:var(--cream);margin:0 0 4px;line-height:1.3}.wk p{margin:0;color:var(--mute);font-size:14px}
+.wk .watch{margin-top:10px}
+.aw{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.04);border-radius:18px;padding:18px;margin-bottom:10px}
+.aw .medal{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,212,92,.16);color:var(--star)}
+.aw h3{font-size:17px;color:var(--cream);margin:0 0 4px;line-height:1.3}.aw p{margin:0;color:var(--mute);font-size:14px}
+.st{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;border-radius:8px;padding:3px 10px;background:rgba(255,212,92,.15);color:var(--star);box-shadow:inset 0 0 0 1px rgba(255,212,92,.35)}
+.sbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:0 16px;min-height:56px}
+.sbox input{flex:1;border:0;background:none;font-size:17px;color:var(--ink);outline:0;min-height:54px}
+.sbox:focus-within{border-color:var(--aqua)}
+.sres h4{font-size:14px;color:var(--aqua);margin:22px 0 8px}
+.sres mark{background:rgba(255,212,92,.3);color:var(--cream);border-radius:3px;padding:0 2px}
+.hit{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border-radius:14px;padding:12px;margin-bottom:8px;color:var(--ink);text-decoration:none;border:0;width:100%;text-align:start}
+.hit:hover{background:rgba(255,255,255,.08)}.hit .rt small{white-space:normal}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.educ{background:rgba(255,255,255,.04);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}.educ span{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(191,231,234,.15);color:var(--aqua)}.educ b{font-weight:700;color:var(--cream);line-height:1.35}.educ small{color:var(--mute);font-size:13px}
+.educ.hi{background:var(--cream)}.educ.hi b{color:#2B3A55}.educ.hi small{color:#6b5a4c}.educ.hi span{background:var(--rust);color:#fff}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;display:flex;flex-direction:column;gap:22px}
+.tl li{position:relative}.tl li::before{content:'';position:absolute;left:-30px;top:0;bottom:-22px;border-left:2px dashed rgba(191,231,234,.4)}.tl li:last-child::before{bottom:auto;height:12px}.tl li>i{z-index:1}.tl li>i{position:absolute;left:-38px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--org);border:4px solid var(--bg)}.tl li:first-child>i{background:var(--aqua)}
+.tl .ty{font-weight:700;color:var(--aqua);font-size:15px}.tl li:first-child .ty{color:var(--aqua)}
+.tl .tb{background:rgba(255,255,255,.04);border-radius:16px;padding:14px 18px;margin-top:6px;line-height:1.65;display:flex;flex-direction:column;gap:4px}.tl li:first-child .tb{background:none;padding:0 0 0;color:var(--mute)}
+.tl .tb small{color:var(--mute);font-size:13px}
+.tl li.star>i{background:var(--star);width:24px;height:24px;left:-41px}.tl li.star .ty{color:var(--aqua)}.tl li.star .tb{color:var(--cream);font-weight:700;font-size:17px;border-color:rgba(255,212,92,.4)!important}.tl li.star .tb small{font-weight:400}
+.tl li.nx>i{background:transparent;border:2px dashed var(--aqua);width:18px;height:18px;left:-38px}.tl .nxt{color:var(--aqua);font-weight:500;font-size:16px;padding-top:0}
+.medal.win{background:var(--star)!important;color:#2B3A55!important}
+.orgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.orgs span{font-size:12px;border-radius:8px;padding:4px 10px;background:rgba(255,212,92,.1);color:#F7E3A6}
+.demo{font-size:12px;color:var(--mute);margin:0 0 16px}
+
+.burger{position:fixed;left:14px;top:12px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid rgba(191,231,234,.3);background:rgba(30,42,75,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-content:center;gap:4px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--cream);transition:transform .25s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.scrim{position:fixed;inset:0;z-index:18;background:rgba(8,12,26,.45);backdrop-filter:blur(2px)}
+.drawer{position:fixed;left:0;top:0;bottom:0;z-index:19;width:min(320px,86vw);padding:76px 16px 24px;display:flex;flex-direction:column;
+ background:radial-gradient(380px 300px at 0 0,rgba(70,96,170,.55),transparent 70%),radial-gradient(360px 320px at 100% 100%,rgba(110,70,110,.5),transparent 70%),rgba(22,32,60,.72);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.12);box-shadow:20px 0 60px rgba(0,0,0,.35);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.dhead{position:absolute;top:16px;left:72px;right:14px;display:flex;align-items:center;justify-content:space-between}
+.dbrand{font-weight:700;letter-spacing:.05em;color:var(--aqua);font-size:15px}.dbrand b{color:var(--org)}
+.dx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.08);font-size:20px}
+.dnav{display:flex;flex-direction:column;gap:4px}
+.dnav a{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;font-size:17px;font-weight:500;padding:0 16px;min-height:54px;border-radius:16px}
+.dnav a svg{opacity:.8}.dnav a:hover{background:rgba(255,255,255,.07)}
+.dnav a[aria-current=page]{background:linear-gradient(135deg,rgba(191,231,234,.28),rgba(191,231,234,.1));box-shadow:inset 0 0 0 1px rgba(191,231,234,.45);color:var(--cream)}
+.dnav a[aria-current=page] svg{color:var(--aqua);opacity:1}
+.dnav a[data-pg=search]{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 16px 16px;padding-top:6px}
+.dfoot{margin-top:auto;color:var(--mute);font-size:12px}
+.bar .wrap{padding-left:72px}
+.brand{min-height:46px}
+/* glass + light */
+.glass,.fact,.educ,.tl .tb,.wk,.aw,.hit,.sbox{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(5,10,30,.18)}
+.hit:hover,.wk:hover{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04))!important}
+.educ.hi{background:linear-gradient(135deg,#FFF3E4,#FFE2C4)!important;border-color:transparent!important}
+.tl li:first-child .tb{background:none!important;border:0!important;box-shadow:none;backdrop-filter:none;padding:0!important}
+.hero.compact{background:transparent}.hero.compact+*{}
+#pageMain{background:transparent!important}body.subpg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='21' cy='37' r='1' opacity='.5'/%3E%3Ccircle cx='131' cy='17' r='.8' opacity='.4'/%3E%3Ccircle cx='241' cy='71' r='1.1' opacity='.45'/%3E%3Ccircle cx='71' cy='143' r='.8' opacity='.35'/%3E%3Ccircle cx='187' cy='173' r='1' opacity='.4'/%3E%3Ccircle cx='277' cy='227' r='.8' opacity='.35'/%3E%3Ccircle cx='39' cy='251' r='1' opacity='.45'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(620px 520px at 92% 120px,rgba(52,74,135,.9),transparent 70%),radial-gradient(700px 600px at 0 700px,rgba(78,50,82,.8),transparent 70%),radial-gradient(640px 560px at 100% 1400px,rgba(52,74,135,.75),transparent 70%),radial-gradient(700px 600px at 6% 2100px,rgba(78,50,82,.7),transparent 70%),var(--bg)}
+body.subpg .hero{background:transparent}body.subpg .hero .stars{display:none}
+.pphoto{position:relative;overflow:visible!important;border:0!important;box-shadow:none!important}.pphoto img{border-radius:24px;border:3px solid rgba(191,231,234,.8);box-shadow:0 0 60px rgba(191,231,234,.3)}
+.pphoto::before{content:"";position:absolute;inset:-18px;border-radius:32px;border:1.5px dashed rgba(191,231,234,.35)}
+.medal{backdrop-filter:blur(8px)}
+.sec{text-shadow:0 0 24px rgba(191,231,234,.15)}
+@media(max-width:700px){.pgrid{grid-template-columns:1fr}.pphoto{max-width:230px;margin:10px auto 8px}}
+@media(max-width:700px){
+ .pgrid{grid-template-columns:1fr}.pphoto{max-width:220px;margin:0 auto}
+}
+</style>
+<main id="pageMain" hidden><div class="wrap" id="pageView"></div></main>
 
 <style>
 footer{background:var(--bg2);border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mute);font-size:14px}
@@ -300,9 +389,9 @@ const $=id=>document.getElementById(id);
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let L='th';try{L=localStorage.getItem('earny-lang')||'th'}catch(e){}
-const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',allposts:'ดูโพสต์ทั้งหมด',allpostsH:'โพสต์ทั้งหมด',pcnt:' โพสต์',olderm:'โหลดเดือนก่อนหน้า',nofeed2:'ยังไม่มีโพสต์',via:'เซฟโดย ',backday:'กลับไปดูทั้งวัน',feed:'โพสต์อัปเดตล่าสุด',yday:'เมื่อวาน',nofeed:'ยังไม่มีโพสต์ใหม่ใน 24 ชม. ที่ผ่านมา',morefeed:'ดูเพิ่ม',less:'ย่อ',us:[' วัน',' ชม.',' นาที'],cap:'แคปชันเต็ม',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
+const S={th:{h1:'ตารางภารกิจ',foot:'เป็นเว็บไซต์ที่จัดทำโดยแฟนคลับ (ไม่เกี่ยวข้องกับต้นสังกัด) เพื่ออัปเดตข้อมูลข่าวสารเกี่ยวกับเอินเอิน ฟาติมา',all:'ทั้งหมด',now:'ภารกิจปัจจุบัน',next:'ภารกิจถัดไป',none:'ยังไม่มีภารกิจใหม่ รอแอดมินอัปเดตนะ',left:'เหลือเวลาอีก',starts:'จะเริ่มในอีก',cd:['วัน','ชั่วโมง','นาที','วินาที'],allday:'ทั้งวัน',hr:' น.',closes:'ปิด',ongoing:'กำลังดำเนินอยู่',today:'วันนี้',more:'ดูรายละเอียด',addcal:'＋ ลงปฏิทิน',addcal2:'＋ ลงปฏิทินของฉัน',copytag:'คัดลอกแท็ก',link:'รายละเอียด',src:'ลิงก์ต้นทาง',polls:'หมวดที่ต้องโหวต',vote:'โหวต',go:'ไปโหวต',watch:'ช่องทางรับชม',note:'หมายเหตุ',empty:'ยังไม่มีภารกิจที่กำลังจะเกิดขึ้น ย้อนดูงานที่ผ่านมาได้ในปฏิทินด้านบน',inx:'กำลังจะเกิดใน ',u:[' วัน',' ชั่วโมง',' นาที'],cnt:' ภารกิจ',allm:'ภารกิจปัจจุบัน',shut:'ย่อ ▴',open:'ขยาย ▾',prev:'เดือนก่อน',nxt:'เดือนถัดไป',close:'ปิด',poster:'โปสเตอร์ ',copied:'คัดลอกแล้ว: ',nocopy:'คัดลอกไม่ได้ ลองกดค้างที่แท็กแทน',watchc:'รับชม: ',n_sched:'ตารางภารกิจ',n_prof:'โปรไฟล์',n_works:'ผลงาน',n_aw:'รางวัล',n_search:'ค้นหา',allposts:'ดูโพสต์ทั้งหมด',allpostsH:'โพสต์ทั้งหมด',pcnt:' โพสต์',olderm:'โหลดเดือนก่อนหน้า',nofeed2:'ยังไม่มีโพสต์',via:'เซฟโดย ',backday:'กลับไปดูทั้งวัน',feed:'โพสต์อัปเดตล่าสุด',yday:'เมื่อวาน',nofeed:'ยังไม่มีโพสต์ใหม่ใน 24 ชม. ที่ผ่านมา',morefeed:'ดูเพิ่ม',less:'ย่อ',us:[' วัน',' ชม.',' นาที'],cap:'แคปชันเต็ม',ago:['โพสต์เมื่อ ','ที่แล้ว','เมื่อสักครู่'],openpost:'ไปที่โพสต์',by:'โดย ',chat:'ส่งหลักฐานใน LINE OpenChat',
  MTH:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],MFULL:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],DOW:['อา','จ','อ','พ','พฤ','ศ','ส'],DOWF:['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์']},
-en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with The One Enterprise, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',allposts:'See all posts',allpostsH:'All posts',pcnt:' posts',olderm:'Load earlier months',nofeed2:'No posts yet',via:'saved by ',backday:'Back to this day',feed:'Latest posts',yday:'Yesterday',nofeed:'No new posts in the past 24 hours',morefeed:'Show more',less:'Show less',us:['d','h','m'],cap:'Full caption',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
+en:{h1:'Mission Schedule',foot:'An unofficial fan-made website, not affiliated with The One Enterprise, for news and updates about EarnEarn Fatima.',all:'All',now:'Current mission',next:'Next mission',none:'No new missions yet. Stay tuned!',left:'Time left',starts:'Starts in',cd:['days','hours','mins','secs'],allday:'All day',hr:'',closes:'closes',ongoing:'Ongoing',today:'Today',more:'View details',addcal:'＋ Add to calendar',addcal2:'＋ Add to my calendar',copytag:'Copy tag',link:'Details',src:'Source link',polls:'Categories to vote',vote:'Vote',go:'Vote now',watch:'Where to watch',note:'Notes',empty:'No current or upcoming missions. Browse past ones in the calendar above.',inx:'In ',u:[' day',' hour',' min'],cnt:' missions',allm:'Current & upcoming',shut:'Collapse ▴',open:'Expand ▾',prev:'Previous month',nxt:'Next month',close:'Close',poster:'Poster: ',copied:'Copied: ',nocopy:'Could not copy. Long-press the tag instead.',watchc:'Watch: ',n_sched:'Schedule',n_prof:'Profile',n_works:'Works',n_aw:'Awards',n_search:'Search',allposts:'See all posts',allpostsH:'All posts',pcnt:' posts',olderm:'Load earlier months',nofeed2:'No posts yet',via:'saved by ',backday:'Back to this day',feed:'Latest posts',yday:'Yesterday',nofeed:'No new posts in the past 24 hours',morefeed:'Show more',less:'Show less',us:['d','h','m'],cap:'Full caption',ago:['Posted ',' ago','Just now'],openpost:'Open post',by:'by ',chat:'Send proof on LINE OpenChat',
  MTH:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MFULL:['January','February','March','April','May','June','July','August','September','October','November','December'],DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}};
 const T=k=>S[L][k];const yr=y=>L==='en'?y:y+543;
 const PFX=[[/^instagram/i,'IG'],[/^tiktok/i,'TikTok']];
@@ -419,7 +508,7 @@ function render(){
  $('addBtn').hidden=!admin();
  const onlyPost=filter.size===1&&filter.has('post'),withPost=!filter.size||filter.has('post');
  $('view').innerHTML=month()+(onlyPost?'<h2 class="sec" id="postsec">'+T('allpostsH')+'</h2>'+archive():'<h2 class="sec">'+T('allm')+'</h2>'+timeline()+(withPost?'<h2 class="sec">'+T('feed')+'</h2>'+feed():''));chips();next()}
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>route());
 
 $('chips').onclick=ev=>{const b=ev.target.closest('.chip');if(!b)return;const c=b.dataset.c;if(!c)filter.clear();else filter.has(c)?filter.delete(c):filter.add(c);render()};
 $('view').onclick=async ev=>{const t=ev.target;
@@ -445,8 +534,91 @@ frm.addEventListener('submit',ev=>{ev.preventDefault();const f=Object.fromEntrie
  if(editId)data=data.map(e=>e.id===editId?{...e,...f}:e);else data=[...data,{id:'e'+Date.now(),...f}];
  save();dlg.close();render();toast('บันทึกแล้ว')});
 
-document.querySelector('.lang').onclick=ev=>{const b=ev.target.closest('[data-lang]');if(b&&b.dataset.lang!==L){setLang(b.dataset.lang);render()}};
-setLang(L);render();
+document.querySelector('.lang').onclick=ev=>{const b=ev.target.closest('[data-lang]');if(b&&b.dataset.lang!==L){setLang(b.dataset.lang);route()}};
+
+const PROFILE={name:'ฟาติมา เดชะวลีกุล',name_en:'Fatima Dechawaleekul',meaning:'“เอิน” (恩) เป็นภาษาจีน แปลว่าบุญหรือบุญคุณ คุณแม่และอาม่าตั้งให้ มีความหมายว่า “นางบุญสวย”',meaning_en:'“Earn” (恩) is Chinese for merit or kindness. Her mother and grandmother chose it, meaning “the lovely one blessed with merit”.',
+facts:[['วันเกิด','Born','6 มีนาคม 2548','6 March 2005','2005-03-06'],['ภูมิลำเนา','Hometown','อุบลราชธานี','Ubon Ratchathani'],['สังกัด','Agency','The One Enterprise','The One Enterprise']],
+links:[['Instagram @earn.muien','https://www.instagram.com/earn.muien/'],['แฟนคลับบน X @earnearnworld','https://x.com/earnearnworld']],
+edu:[['ประถม · ไทย','Primary · Thailand','โรงเรียนฮั้วเฉียวกงฮัก','Hua Chiao Kong Hak School','อุบลราชธานี','Ubon Ratchathani'],['ม.ต้น · อินเดีย','Middle school · India','Good Shepherd International School','Good Shepherd International School','โรงเรียนประจำ เมืองอูตี','Boarding school, Ooty'],['ม.ปลาย · นิวซีแลนด์','High school · New Zealand','Wakatipu High School','Wakatipu High School','เมืองควีนส์ทาวน์','Queenstown'],['ปริญญาตรี · จบปี 2568','Bachelor’s · graduated 2025','วิทยาลัยดุริยางคศิลป์ มหาวิทยาลัยมหิดล','College of Music, Mahidol University','สอบเทียบ GED เข้าเรียนตั้งแต่อายุ 16','Entered at 16 after passing the GED']],
+tl:[{y:'อายุ 6 ขวบ · จุดเริ่มต้นความฝัน',y_en:'Age 6 · Where the dream began',l:['อยากเป็นนักแสดงหลังดูละคร “ต้มยำลำซิ่ง” มีชมพู่ อารยา เป็นไอดอลคนแรก เริ่มฝึกการแสดง ดนตรีคลาสสิก และยิมนาสติกลีลาตั้งแต่เด็ก'],l_en:['Wanted to act after watching the drama “Tom Yum Lam Sing”, with Chompoo Araya as her first idol. Started training in acting, classical music and rhythmic gymnastics.']},
+ {y:'2564',l:['กลับไทยช่วงโควิด-19 แล้วเข้าประกวด The Star Idol จนเข้ารอบ 8 คนสุดท้าย ก้าวแรกสู่วงการบันเทิง'],l_en:['Came home during COVID-19 and joined The Star Idol, reaching the final eight: her first step into entertainment.']},
+ {y:'2565',l:['ซิงเกิลเดบิวต์ “วันนี้ใส่สีอะไร (Lucky Color)”','ซีรีส์เรื่องแรก รับบทนำ “ซิน” ใน เจ้าหญิง 2022 ตอน ซินเดอเรลล่า'],l_en:['Debut single “Wan Nee Sai See Arai (Lucky Color)”','First series, leading role “Sin” in Princess 2022: Cinderella']},
+ {y:'2566',l:['บทนำ “ของขวัญ” ในซีรีส์ ลัดฟ้าล่าฝัน (Across the Sky)','ละครเวที แฟนฉัน เดอะมิวสิคัล ในบท “มะนาว”','นางเอก MV “จีบก่อนได้ไหม” ของ JAOKHUN'],l_en:['Lead role “Khongkhwan” in the series Across the Sky','Stage musical My Girl The Musical as “Manao”','Female lead in JAOKHUN’s MV “Jeeb Gon Dai Mai”']},
+ {y:'2567 – 2568',l:['ภาพยนตร์เรื่องแรก “พี่แอน” ใน แฟลตเกิร์ล ชั้นห่างระหว่าง เ ร า (GDH)','“อจลา จิตดี (เขม)” ใน ลักกันวันตาย','“มาลา เทวัญอุทัย” นางรำตัวพระ ในละครพีเรียด สอดสร้อยมาลา','ตัวแทนเอเชียตะวันออกเฉียงใต้ไป Paris Fashion Week กับ CELINE และได้เจอแบซูจี ไอดอลในดวงใจ'],l_en:['First film, “Ann” in Flat Girls (GDH)','“Achala Jitdee (Khem)” in Luk Kan Wan Tai','“Mala Thewan-uthai”, a dancer of male roles, in the period drama The Bangkok Red Opera','Represented Southeast Asia at Paris Fashion Week with CELINE and met her idol Bae Suzy']},
+ {y:'2569',star:1,l:['HOWE Rising Star Awards 2026','นักแสดงนำหญิงยอดเยี่ยม จาก แฟลตเกิร์ล ชั้นห่างระหว่าง เ ร า'],l_en:['HOWE Rising Star Awards 2026','Best Actress for Flat Girls'],sub:'รางวัลภาพยนตร์ไทย ชมรมวิจารณ์บันเทิง · คมชัดลึก อวอร์ด · สมาคมผู้กำกับภาพยนตร์ไทย · TrustGu Thai Film Awards · FEED X KHAOSOD AWARDS'}]};
+const WORKS=[
+{type:'series',yr:'2569',t:'สอดสร้อยมาลา',t_en:'The Bangkok Red Opera',d:'ละครพีเรียด ช่อง ONE31 · รับบท “มาลา เทวัญอุทัย” · 18 ตอน',d_en:'Period drama on ONE31 · as “Mala Thewan-uthai” · 18 episodes',wl:{oneD:'https://www.oned.net/video/6391440152112'}},
+{type:'series',yr:'2567 – 2568',t:'ลักกันวันตาย',t_en:'Luk Kan Wan Tai',d:'รับบท “อจลา จิตดี (เขม)”',d_en:'as “Achala Jitdee (Khem)”'},
+{type:'series',yr:'2566',t:'ลัดฟ้าล่าฝัน (Across the Sky)',t_en:'Across the Sky',d:'บทนำ “ของขวัญ”',d_en:'Lead role “Khongkhwan”'},
+{type:'series',yr:'2565',t:'เจ้าหญิง 2022 ตอน ซินเดอเรลล่า',t_en:'Princess 2022: Cinderella',d:'ซีรีส์เรื่องแรก · บทนำ “ซิน”',d_en:'First series · lead role “Sin”'},
+{type:'film',yr:'2567 – 2568',t:'แฟลตเกิร์ล ชั้นห่างระหว่าง เ ร า',t_en:'Flat Girls',d:'ภาพยนตร์เรื่องแรก (GDH) · รับบท “พี่แอน”',d_en:'First film (GDH) · as “Ann”'},
+{type:'stage',yr:'2566',t:'แฟนฉัน เดอะมิวสิคัล',t_en:'My Girl The Musical',d:'ละครเวที · รับบท “มะนาว”',d_en:'Stage musical · as “Manao”'},
+{type:'song',yr:'2569',t:'ยิ่งรักยิ่งเจ็บ',t_en:'Ying Rak Ying Jep',d:'เพลงประกอบละคร สอดสร้อยมาลา',d_en:'Theme song of The Bangkok Red Opera'},
+{type:'song',yr:'2566',t:'MV “จีบก่อนได้ไหม” – JAOKHUN',t_en:'MV “Jeeb Gon Dai Mai” – JAOKHUN',d:'นางเอก MV',d_en:'Female lead in the music video'},
+{type:'song',yr:'2565',t:'วันนี้ใส่สีอะไร (Lucky Color)',t_en:'Wan Nee Sai See Arai (Lucky Color)',d:'ซิงเกิลเดบิวต์',d_en:'Debut single'},
+{type:'show',yr:'2564',t:'The Star Idol',d:'ผู้เข้าประกวด · เข้ารอบ 8 คนสุดท้าย',d_en:'Contestant · final eight'},
+{type:'brand',yr:'2569',t:'Longines',d:'Longines Watch Club Thailand · Longines PrimaLuna',d_en:'Longines Watch Club Thailand · Longines PrimaLuna',post:'ig-DgrxESlKtGr'},
+{type:'brand',yr:'2569',t:'Central Season of Giving 2026',d:'แคมเปญของขวัญปีใหม่ × Hello Kitty',d_en:'Holiday gifting campaign × Hello Kitty',post:'ig-DgtyH3zqVrL'},
+{type:'brand',yr:'2569',t:'CHAGEE',d:'ฉลองครบรอบ 9 ปี · BO·YA Mango Jasmine Green Milk Tea',d_en:'9th anniversary · BO·YA Mango Jasmine Green Milk Tea',post:'ig-Df1YolqH5QB'},
+{type:'brand',yr:'2569',t:'SANDRO',d:'SANDRO Holiday · Fall/Winter 26',d_en:'SANDRO Holiday · Fall/Winter 26',post:'ig-Dfy1-MxH1Wj'},
+{type:'brand',yr:'2567 – 2568',t:'CELINE · Paris Fashion Week',d:'ตัวแทนเอเชียตะวันออกเฉียงใต้',d_en:'Representing Southeast Asia'}];
+const WT={series:['ซีรีส์และละคร','Series & dramas'],film:['ภาพยนตร์','Films'],stage:['ละครเวที','Stage'],song:['เพลงและ MV','Music & MVs'],show:['รายการ','Shows'],brand:['แบรนด์และแคมเปญ','Brands & campaigns']};
+const AWARDS=[
+ {win:1,yr:'2569',t:'HOWE Rising Star Awards 2026',w:'งาน HOWE Awards 2026 · 20 ต.ค. 2569 · ไบเทค บางนา',w_en:'HOWE Awards 2026 · 20 Oct 2026 · BITEC Bangna'},
+ {win:1,yr:'2569',t:'นักแสดงนำหญิงยอดเยี่ยม',t_en:'Best Actress',w:'แฟลตเกิร์ล ชั้นห่างระหว่าง เ ร า',w_en:'Flat Girls',orgs:['รางวัลภาพยนตร์ไทย ชมรมวิจารณ์บันเทิง','คมชัดลึก อวอร์ด','สมาคมผู้กำกับภาพยนตร์ไทย','TrustGu Thai Film Awards','FEED X KHAOSOD AWARDS']},
+ {yr:'2569',org:'Thailand Box Office Awards 2026 (TBO Awards)',t:'นักแสดงหญิง ประเภทซีรีส์แห่งปี',t_en:'Series Actress of the Year',w:'สอดสร้อยมาลา',w_en:'The Bangkok Red Opera',ev:'tbo2026'},
+ {yr:'2569',org:'Thailand Box Office Awards 2026 (TBO Awards)',t:'เพลงประกอบซีรีส์แห่งปี',t_en:'Original Song (Series)',w:'ยิ่งรักยิ่งเจ็บ – สอดสร้อยมาลา',w_en:'Ying Rak Ying Jep – The Bangkok Red Opera',ev:'tbo2026'},
+ {yr:'2569',org:'Thailand Box Office Awards 2026 (TBO Awards)',t:'ซีรีส์ไทยแห่งปี (Drama)',t_en:'TV Drama Series of the Year',w:'สอดสร้อยมาลา',w_en:'The Bangkok Red Opera',ev:'tbo2026'}];
+const age=b=>{const d=pd(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return L==='en'?a+' years old':a+' ปี'};
+const yrs=v=>L==='en'?String(v).replace(/\d{4}/g,m=>+m-543):v;
+const P2={th:{p_prof:'โปรไฟล์',p_works:'ผลงาน',p_aw:'รางวัล',p_search:'ค้นหา',tbd:'รอแอดมินเติม',demo:'',edu:'เส้นทางการเรียน',tl:'เส้นทางสู่ดวงดาว',nxt:'รอสนับสนุนเส้นทางของเอินเอินต่อไปด้วยกันนะ ✨',wins:'ได้รับรางวัล',noms:'เข้าชิง',stages:' เวที',tbost:'เปิดโหวตถึง 5 ม.ค. 2570 · ประกาศผล 6 ม.ค. 2570',g_prof:'โปรไฟล์',links:'ช่องทางติดตาม',seepost:'ดูโพสต์ ↗',vote:'ไปโหวต',sph:'ค้นหา เช่น สอดสร้อยมาลา, Longines, @earn.muien',try:'ลองค้นหา',nores:'ไม่พบผลลัพธ์สำหรับ',g_ev:'ภารกิจ',g_post:'โพสต์',g_work:'ผลงาน',g_aw:'รางวัล',found:'พบ ',items:' รายการ'},
+en:{p_prof:'Profile',p_works:'Works',p_aw:'Awards',p_search:'Search',tbd:'Coming soon',demo:'',edu:'Education',tl:'Journey to the stars',nxt:'Let’s keep supporting EarnEarn’s journey together ✨',wins:'Won',noms:'Nominated',stages:' ceremonies',tbost:'Voting until 5 Jan 2027 · results 6 Jan 2027',g_prof:'Profile',links:'Follow',seepost:'See post ↗',vote:'Vote',sph:'Search e.g. The Bangkok Red Opera, Longines, @earn.muien',try:'Try',nores:'No results for',g_ev:'Missions',g_post:'Posts',g_work:'Works',g_aw:'Awards',found:'',items:' results'}};
+const T2=k=>P2[L][k];
+let page='schedule',sq='';
+const awIco='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>';
+function pgProfile(){const img=document.querySelector('.photo img').src,P=PROFILE,E=L==='en';
+ return `<div class="pg"><div><h2 class="sec" style="margin:0 0 10px">${E?'EarnEarn Fatima Dechawaleekul':'เอินเอิน ฟาติมา เดชะวลีกุล'}</h2><p style="color:var(--mute);margin:0 0 16px">${esc(tr(P,'meaning'))}</p>
+ <div class="facts">${P.facts.map(f=>`<div class="fact"><small>${E?f[1]:f[0]}</small><b>${esc(E?f[3]:f[2])}${f[4]?` <span style="color:var(--aqua);font-weight:400;white-space:nowrap">(${esc(age(f[4]))})</span>`:''}</b></div>`).join('')}</div></div>
+ <h2 class="sec">${T2('edu')}</h2><div class="edu">${P.edu.map((e,i)=>`<div class="educ"><span>${esc(E?e[1]:e[0])}</span><b>${esc(E?e[3]:e[2])}</b><small>${esc(E?e[5]:e[4])}</small></div>`).join('')}</div>
+ <h2 class="sec">${T2('tl')}</h2><ol class="tl">${P.tl.map(t=>`<li class="${t.star?'star':''}"><i></i><div class="ty">${esc(yrs(tr(t,'y')))}</div><div class="tb">${(E?t.l_en:t.l).map(x=>`<div>${esc(x)}</div>`).join('')}${t.sub&&!E?`<small>${esc(t.sub)}</small>`:t.sub?`<small>${esc(t.sub)}</small>`:''}</div></li>`).join('')}<li class="nx"><i></i><div class="nxt">${T2('nxt')}</div></li></ol></div>`}
+function wkH(w){const p=w.post&&data.find(x=>x.id===w.post);return `<div class="wk"><div class="yr">${esc(yrs(w.yr))}</div><div><h3>${esc(tr(w,'t'))}</h3><p>${esc(tr(w,'d'))}</p>${w.wl?`<div class="watch">${Object.entries(w.wl).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">▶ ${esc(k)} ↗</a>`).join('')}</div>`:''}${p?`<div class="watch"><a href="${esc(p.url)}" target="_blank" rel="noopener">${T2('seepost')}</a></div>`:''}</div></div>`}
+function pgWorks(){return `<div class="pg">${Object.keys(WT).map(k=>{const ws=WORKS.filter(w=>w.type===k);return ws.length?`<h2 class="sec" style="font-size:20px;margin:26px 0 12px">${WT[k][L==='en'?1:0]}</h2>${ws.map(wkH).join('')}`:''}).join('')}</div>`}
+function awH(a){return `<div class="aw"><span class="medal${a.win?' win':''}">${awIco}</span><div><h3>${esc(tr(a,'t'))}</h3><p>${esc(tr(a,'w'))}${a.orgs?' · '+esc(yrs(a.yr)):''}</p>${a.orgs?`<div class="orgs">${a.orgs.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:''}${a.org?`<p style="margin-top:4px">${esc(a.org)}</p>`:''}</div></div>`}
+function pgAwards(){const w=AWARDS.filter(a=>a.win),n=AWARDS.filter(a=>!a.win);
+ return `<div class="pg"><h2 class="sec" style="font-size:20px;margin:6px 0 12px">🏆 ${T2('wins')}</h2>${w.map(a=>a.orgs?awH(a).replace('</h3>',` <span class="st">${a.orgs.length}${T2('stages')}</span></h3>`):awH(a)).join('')}
+ <h2 class="sec" style="font-size:20px;margin:30px 0 4px">${T2('noms')}</h2><p class="plead"><span class="st">${T2('tbost')}</span></p>${n.map(awH).join('')}<div class="acts" style="margin-top:14px"><button class="mainb pri" data-open="tbo2026">${T2('vote')}</button></div></div>`}
+const hl=(t,q)=>{const e=esc(t);if(!q)return e;const qe=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(qe,'gi'),m=>`<mark>${m}</mark>`)};
+function searchIdx(){const out=[];
+ for(const e of data){const txt=[e.title,e.title_en,e.desc,e.desc_en,e.caption,e.caption_en,e.tag,e.account,e.platform,e.place,e.watch,(e.polls||[]).map(p=>[p.cat,p.cat_en,p.pick,p.pick_en].join(' ')).join(' ')].join(' ');out.push({g:e.cat==='post'?'post':'ev',e,txt})}
+ for(const w of WORKS)out.push({g:'work',w,txt:[w.t,w.t_en,w.d,w.d_en].join(' ')});
+ for(const a of AWARDS)out.push({g:'aw',a,txt:[a.org,a.t,a.t_en,a.w,a.w_en,(a.orgs||[]).join(' ')].join(' ')});
+ for(const t of PROFILE.tl)(L==='en'?t.l_en:t.l).forEach((l,i)=>out.push({g:'prof',t,l,txt:[t.l[i],t.l_en[i],t.sub].join(' ')}));return out}
+function sresults(){const q=sq.trim();if(!q)return `<p class="plead" style="margin-top:16px">${T2('try')}</p><div class="chipsS">${['สอดสร้อยมาลา','Longines','@earn.muien','TBO'].map(x=>`<a href="#search" data-q="${x}">${x}</a>`).join('')}</div>`;
+ const ql=q.toLowerCase(),hits=searchIdx().filter(x=>x.txt.toLowerCase().includes(ql));if(!hits.length)return `<p class="empty">${T2('nores')} “${esc(q)}”</p>`;
+ const G=[['ev','g_ev'],['work','g_work'],['aw','g_aw'],['prof','g_prof'],['post','g_post']];
+ return `<p class="plead" style="margin-top:14px">${T2('found')}${hits.length}${T2('items')}</p>`+G.map(([g,k])=>{const hs=hits.filter(x=>x.g===g);if(!hs.length)return'';return `<h4>${T2(k)} · ${hs.length}</h4>`+hs.map(x=>{
+  if(x.e){const e=x.e,c=CATS[e.cat]||CATS.event;const sub=e.cat==='post'?[e.platform,e.account].filter(Boolean).join(' · '):fmtDate(e);const extra=(e.polls||[]).map(p=>tr(p,'pick')).find(t=>t.toLowerCase().includes(ql))||(tr(e,'caption')||'').split('\n').find(t=>t.toLowerCase().includes(ql))||'';
+   return `<button class="hit" data-open="${esc(e.id)}"><b class="ib" style="--tc:${c.c};width:34px;height:34px">${ico(e.cat,16)}</b><span class="rt"><b>${hl(ttl(e),q)}</b><small>${hl(sub,q)}${extra?' · '+hl(extra,q):''}</small></span><span class="ag">›</span></button>`}
+  if(x.w)return `<a class="hit" href="#works"><b class="ib" style="--tc:var(--aqua);width:34px;height:34px">${ico('air',16)}</b><span class="rt"><b>${hl(tr(x.w,'t'),q)}</b><small>${WT[x.w.type][L==='en'?1:0]} · ${hl(tr(x.w,'d'),q)}</small></span><span class="ag">›</span></a>`;
+  if(x.a)return `<a class="hit" href="#awards"><b class="ib" style="--tc:var(--star);width:34px;height:34px">${awIco}</b><span class="rt"><b>${hl(tr(x.a,'t'),q)}</b><small>${hl(tr(x.a,'w'),q)} · ${hl(x.a.org||(x.a.orgs||[]).join(', '),q)}</small></span><span class="ag">›</span></a>`;
+  return `<a class="hit" href="#profile"><b class="ib" style="--tc:var(--cream);width:34px;height:34px">${ico('special',16)}</b><span class="rt"><b>${hl(x.l,q)}</b><small>${esc(yrs(tr(x.t,'y')))}</small></span><span class="ag">›</span></a>`}).join('')}).join('')}
+function pgSearch(){return `<div class="pg"><label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="sq" type="search" autocomplete="off" placeholder="${T2('sph')}" value="${esc(sq)}"></label><div class="sres" id="sres">${sresults()}</div></div>`}
+function route(){const h=location.hash.slice(1);page=['profile','works','awards','search'].includes(h)?h:'schedule';
+ document.body.classList.toggle('subpg',location.hash.slice(1)!==''&&['profile','works','awards','search'].includes(location.hash.slice(1)));document.querySelectorAll('.dnav a').forEach(a=>a.getAttribute('data-pg')===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const sch=page==='schedule';$('schedBar').hidden=!sch;$('schedMain').hidden=!sch;$('pageMain').hidden=sch;$('hero').classList.toggle('compact',!sch);
+ document.querySelector('.hero h1').textContent=sch?T('h1'):T2({profile:'p_prof',works:'p_works',awards:'p_aw',search:'p_search'}[page]);
+ if(sch){render();return}
+ $('pageView').innerHTML={profile:pgProfile,works:pgWorks,awards:pgAwards,search:pgSearch}[page]();
+ if(page==='search'){const i=$('sq');i.oninput=()=>{sq=i.value;$('sres').innerHTML=sresults()};if(innerWidth>700)i.focus()}}
+$('pageView').addEventListener('click',ev=>{const t=ev.target.closest('[data-open],[data-q]');if(!t)return;if(t.dataset.q){ev.preventDefault();sq=t.dataset.q;route();return}const e=data.find(x=>x.id===t.dataset.open);if(e)detail(e)});
+
+const dr=$('drawer'),bg=$('burger'),sc=$('scrim');
+const setDr=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o);bg.setAttribute('aria-expanded',o);sc.hidden=!o;if(o)dr.querySelector('a').focus({preventScroll:true})};
+bg.onclick=()=>setDr(!dr.classList.contains('open'));sc.onclick=()=>setDr(false);
+dr.addEventListener('click',e=>{const a=e.target.closest('a');if(a){setDr(false);if(a.dataset.pg==='schedule'){e.preventDefault();if(location.hash&&location.hash!=='#admin')location.hash='';route()}scrollTo(0,0)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')setDr(false)});
+
+setLang(L);route();
 setInterval(()=>{if(!document.querySelector('dialog[open]'))render()},60000);
 }
 </script>
