@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://earny-journey.vercel.app/og-v4.jpg">
 <meta name="claude:search" content="A fan-made artist schedule and profile web app in a deep-space theme with aqua, orange-brown and star-yellow accents. Visitors see a countdown to the next event, browse upcoming events as a timeline or month calendar, filter by category, and add events to their own calendar. Admins can add events in the page. Like a fandom schedule tracker or idol calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet">
-<style>
+<style>.next{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:24px;padding:20px 20px 18px;max-width:460px;background:linear-gradient(125deg,rgba(246,181,198,.5) 0%,rgba(170,160,240,.4) 50%,rgba(150,215,230,.42) 100%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(8,12,30,.35);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}.next::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}.next>*{position:relative}.next small{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:3px 12px;border-radius:999px}.next h3{font-size:21px;margin:10px 0 4px;color:#fff;text-shadow:0 1px 10px rgba(20,25,60,.25)}.nd{font-size:13px;color:rgba(255,255,255,.85)}.nl{margin:14px 0 8px;font-size:12px;font-weight:700;color:rgba(255,255,255,.9)}.cd{display:flex;gap:10px;justify-content:center}.cd div{flex:1;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:6px}.cd b{display:block;width:100%;padding:10px 0;border-radius:14px;background:rgba(255,255,255,.82);color:#3B4A8A;font:700 26px/1 "Noto Sans Thai",system-ui,sans-serif;box-shadow:0 4px 14px rgba(20,25,60,.15)}.cd span{font-size:11px;font-weight:700;letter-spacing:.03em;color:#fff}.nmore{display:inline-block;margin-top:14px;padding:8px 22px;border-radius:12px;background:#2B2F6B;color:#fff;font-size:13px;font-weight:700}
 :root{color-scheme:dark;--bg:#111a30;--bg2:#18233f;--card:#1e2a4b;--line:#2f3d63;--ink:#fff3e6;--mute:#aab6cf;--aqua:#BFE7EA;--org:#E89B5B;--rust:#D46743;--star:#FFD45C;--cream:#FFEAD3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
@@ -42,12 +42,12 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--star);outline-offse
 .hero .wrap{position:relative}
 @media(max-width:600px){.brand{font-size:13px;letter-spacing:.08em;gap:6px}.brand .lgimg{height:58px}.lang{right:8px;top:10px;padding:2px}.lang button{min-width:38px;min-height:32px;font-size:12px}}
 .hero h1{font-size:clamp(34px,5.5vw,52px);color:var(--cream)}
-.next{background:var(--cream);color:#2B3A55;border-radius:22px;padding:18px 20px;max-width:460px;box-shadow:0 0 0 6px rgba(191,231,234,.12)}
-.next small{font-weight:700;color:var(--rust)}
-.next h3{font-size:20px;margin:4px 0 6px}
-.cd{display:flex;gap:8px;margin-top:10px}
-.cd div{flex:1;background:#2B3A55;color:var(--cream);border-radius:12px;text-align:center;padding:8px 0}
-.cd b{display:block;font:700 26px/1 "Noto Sans Thai"}.cd span{font-size:12px;color:var(--aqua)}
+
+
+
+
+
+
 .orbit{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
 .ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(191,231,234,.35)}
 .r1{inset:0}.r2{inset:12%;border-style:solid;border-color:rgba(191,231,234,.18)}
@@ -309,8 +309,8 @@ dialog h2{font-size:24px;margin-bottom:12px}
  .hgrid{gap:14px;padding:6px 0 26px;text-align:center}
  .orbit{max-width:230px}
  .hero h1{font-size:34px;margin-bottom:16px!important}
- .next{max-width:none;padding:16px;text-align:start;border-radius:18px}
- .next h3{font-size:18px}.cd b{font-size:22px}.cd div{padding:7px 0}
+ .next{max-width:none;padding:18px 16px 16px;border-radius:20px}
+ .next h3{font-size:18px}.cd b{font-size:22px}.cd b{padding:9px 0}
  .brand{padding-top:14px}
  .bar .wrap{padding-block:8px}.chip{min-height:38px;padding:0 12px}
  .chips{margin-inline:-14px;padding-inline:14px;mask-image:linear-gradient(90deg,#000 85%,transparent)}
@@ -442,8 +442,8 @@ function next(){
  const now=new Date();const n=sorted().find(e=>e.cat!=='post'&&endOf(e)>=now);const box=$('next');box.style.cursor=n?'pointer':'';box.onclick=n?()=>detail(n):null;
  if(!n){box.innerHTML=`<small>${T('next')}</small><h3>${T('none')}</h3>`;return}
  const live=startOf(n)<=now;
- box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(ttl(n))}</h3><div>${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div style="margin-top:10px;font-size:13px;font-weight:700">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd" style="margin-top:6px"></div>';
- {const tgt=live?endOf(n):startOf(n);const t=()=>{const s=Math.max(0,(tgt-new Date())/1000);if(s===0&&!t.done){t.done=1;setTimeout(next,1200)}const el=$('cd');if(!el)return;el.innerHTML=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)].map((v,i)=>[v,T('cd')[i]]).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')};t();clearInterval(next.i);next.i=setInterval(t,1000)}
+ box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(ttl(n))}</h3><div class="nd">${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div class="nl">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd"></div><span class="nmore">'+T('more')+' ›</span>';
+ {const tgt=live?endOf(n):startOf(n);const t=()=>{const s=Math.max(0,(tgt-new Date())/1000);if(s===0&&!t.done){t.done=1;setTimeout(next,1200)}const el=$('cd');if(!el)return;el.innerHTML=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)].map((v,i)=>[v,T('cd')[i]]).map(([v,l],i)=>`<div><b>${i?String(v).padStart(2,'0'):v}</b><span>${l}</span></div>`).join('')};t();clearInterval(next.i);next.i=setInterval(t,1000)}
 }
 const fd=d=>`${d.getDate()} ${MTH[d.getMonth()]} ${yr(d.getFullYear())}`;
 const fmtDate=e=>{const d=pd(e.date);if(e.cat==='post'&&!e.start)return fd(d);if(e.endDate&&e.endDate!==e.date)return fd(d)+' – '+fd(pd(e.endDate))+(e.end?` · ${T('closes')} ${e.end}${T('hr')}`:'');return fd(d)+(e.start?` · ${e.start}${e.end?'–'+e.end:''}${T('hr')}`:' · '+T('allday'))};
