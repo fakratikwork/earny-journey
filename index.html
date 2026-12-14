@@ -442,7 +442,7 @@ function next(){
  const now=new Date();const n=sorted().find(e=>e.cat!=='post'&&endOf(e)>=now);const box=$('next');box.style.cursor=n?'pointer':'';box.onclick=n?()=>detail(n):null;
  if(!n){box.innerHTML=`<small>${T('next')}</small><h3>${T('none')}</h3>`;return}
  const live=startOf(n)<=now;
- box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(ttl(n))}</h3><div class="nd">${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div class="nl">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd"></div><span class="nmore">'+T('more')+' ›</span>';
+ box.innerHTML=`<small>${live?T('now'):T('next')}</small><h3>${esc(ttl(n))}</h3><div class="nd">${fmtDate(n)}${n.place?' · '+esc(n.place):''}</div>`+'<div class="nl">'+(live?T('left'):T('starts'))+'</div><div class="cd" id="cd"></div>';
  {const tgt=live?endOf(n):startOf(n);const t=()=>{const s=Math.max(0,(tgt-new Date())/1000);if(s===0&&!t.done){t.done=1;setTimeout(next,1200)}const el=$('cd');if(!el)return;el.innerHTML=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),Math.floor(s%60)].map((v,i)=>[v,T('cd')[i]]).map(([v,l],i)=>`<div><b>${i?String(v).padStart(2,'0'):v}</b><span>${l}</span></div>`).join('')};t();clearInterval(next.i);next.i=setInterval(t,1000)}
 }
 const fd=d=>`${d.getDate()} ${MTH[d.getMonth()]} ${yr(d.getFullYear())}`;
